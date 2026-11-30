@@ -1,4 +1,4 @@
--- Mielle L'Amour — core schema
+-- Mïelle L’amour — core schema
 -- Timezone for display is Africa/Accra. Timestamps are stored as timestamptz.
 
 create extension if not exists "pgcrypto";

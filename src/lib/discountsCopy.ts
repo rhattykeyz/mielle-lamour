@@ -5,10 +5,10 @@ import { visibleCopy } from "@/lib/format";
 export const DISCOUNTS_KEY = "discounts";
 
 export const DISCOUNTS_BODY: Record<string, string> = {
-  kicker: "Mielle L'Amour",
+  kicker: "Mïelle L’amour",
   title: "Luxury For Everyone",
   lead_body:
-    "At Mielle L'Amour, we believe pampering is for everyone. Luxury should be accessible, enjoyable and shared, because every person deserves to feel beautiful, valued and spoiled.",
+    "At Mïelle L’amour, we believe pampering is for everyone. Luxury should be accessible, enjoyable and shared, because every person deserves to feel beautiful, valued and spoiled.",
   offer_body:
     "We offer a range of perks for everyday pampering and celebrations. We also host intimate events such as bridal showers, brunches and small birthday dinners from 8pm to midnight.",
   discounts_title: "Our Discounts",
@@ -28,14 +28,14 @@ export const DISCOUNTS_BODY: Record<string, string> = {
   ].join("\n"),
   atmosphere_title: "Our Atmosphere",
   atmosphere_body:
-    "Mielle L'Amour is fun, sociable and welcoming. We encourage you to relax, enjoy the space, take pictures, and let us spoil you. Every visit is designed to feel luxurious, memorable and full of joy.",
+    "Mïelle L’amour is fun, sociable and welcoming. We encourage you to relax, enjoy the space, take pictures, and let us spoil you. Every visit is designed to feel luxurious, memorable and full of joy.",
 };
 
 export const DISCOUNTS_SEO_DESCRIPTION = DISCOUNTS_BODY.lead_body;
 
 /** First sentence, used as the short home-page teaser. */
 export const DISCOUNTS_TEASER =
-  "At Mielle L'Amour, we believe pampering is for everyone.";
+  "At Mïelle L’amour, we believe pampering is for everyone.";
 
 export function discountsBody(source?: Record<string, string> | null) {
   const body = { ...DISCOUNTS_BODY };

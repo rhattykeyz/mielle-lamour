@@ -1,10 +1,10 @@
-# Testing checklist — Mielle L'Amour
+# Testing checklist — Mïelle L’amour
 
 Test on a phone and a desktop. Use two browsers (or incognito) for the double-book test.
 
 ## Public site
 
-- [ ] Home shows Mielle L'Amour, floral layout, Book now, featured services, gallery preview, reviews, hours.
+- [ ] Home shows Mïelle L’amour, floral layout, Book now, featured services, gallery preview, reviews, hours.
 - [ ] WhatsApp float and phone links are **hidden** while numbers are empty; they appear after saving real numbers in Settings.
 - [ ] Services page groups by category; adding a category in admin appears without a code change.
 - [ ] Gallery lightbox, lazy loading, portrait crop. Placeholders show when empty.

@@ -1,7 +1,7 @@
 import type { Service, ServiceCategory } from "@/types";
 
 /**
- * Mielle L'Amour price list, transcribed from the owner's menu (GHS).
+ * Mïelle L’amour price list, transcribed from the owner's menu (GHS).
  * Basic and VIP are separate bookable services. A dash on the sheet means
  * that tier is omitted. duration_minutes is a scheduling estimate only;
  * her sheet does not print times.
@@ -94,7 +94,7 @@ export const localCategories: ServiceCategory[] = [
     id: MASSAGE,
     name: "Massage",
     slug: "massage",
-    description: "VIP massage.",
+    description: "VIP massage. A quiet, full-body ritual to restore and unwind.",
     sort_order: 3,
     is_visible: true,
   },

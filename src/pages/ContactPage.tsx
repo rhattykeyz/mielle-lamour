@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { usePublicSettings } from "@/hooks/usePublicData";
-import { callFunction } from "@/lib/supabase";
+import { submitContact } from "@/lib/contact";
 import { realValue, visibleCopy, waLink } from "@/lib/format";
 import { Seo } from "@/lib/seo";
 
@@ -31,14 +31,14 @@ export function ContactPage() {
     setSending(true);
     const form = new FormData(formEl);
     try {
-      await callFunction("contact", {
-        name: form.get("name"),
-        email: form.get("email"),
-        phone: form.get("phone"),
-        message: form.get("message"),
-        website: form.get("website"),
+      await submitContact({
+        name: String(form.get("name") || ""),
+        email: String(form.get("email") || ""),
+        phone: String(form.get("phone") || ""),
+        message: String(form.get("message") || ""),
+        honeypot: String(form.get("company_fax") || ""),
       });
-      setStatus("Thank you, Mielle L'Amour has received your message. We'll be in touch soon.");
+      setStatus("Thank you, Mïelle L’amour has received your message. We'll be in touch soon.");
       formEl.reset();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send. Please try again or reach us on WhatsApp.");
@@ -51,13 +51,13 @@ export function ContactPage() {
     <div className="contact-page mx-auto max-w-6xl px-4 pb-20 pt-12">
       <Seo
         title="Contact"
-        description="Find Mielle L'Amour in Accra. Hours, map, WhatsApp and a contact form."
+        description="Find Mïelle L’amour in Accra. Hours, map, WhatsApp and a contact form."
         path="/contact"
       />
 
       <Reveal>
         <header className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-gold-deep">Mielle L'Amour</p>
+          <p className="text-xs font-medium uppercase tracking-[0.28em] text-gold-deep">Mïelle L’amour</p>
           <h1 className="mt-3 font-serif text-5xl sm:text-6xl">Come and be spoiled</h1>
           <div className="gold-line mt-5 max-w-[6.5rem]" aria-hidden />
           <p className="mt-5 text-lg text-ink-muted">
@@ -68,10 +68,10 @@ export function ContactPage() {
 
       <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <div className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[color:var(--pink-line)] bg-cream/60">
+          <div className="contact-visit flex h-full flex-col overflow-hidden">
             <img
               src="/brand/storefront.jpg"
-              alt="Mielle L'Amour storefront with a pink floral entrance"
+              alt="Mïelle L’amour storefront with a pink floral entrance"
               className="aspect-[16/10] w-full object-cover"
             />
             <div className="flex flex-1 flex-col gap-6 p-6 sm:p-8">
@@ -127,7 +127,7 @@ export function ContactPage() {
             <p className="hidden" aria-hidden>
               <label>
                 Website
-                <input name="website" tabIndex={-1} autoComplete="off" />
+                <input name="company_fax" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
 
@@ -165,7 +165,7 @@ export function ContactPage() {
       {mapUrl ? (
         <Reveal delay={80}>
           <div className="mt-8 aspect-[16/7] min-h-56 overflow-hidden rounded-[1.5rem] border border-[color:var(--pink-line)] bg-cream">
-            <iframe title="Map of Mielle L'Amour" src={mapUrl} className="h-full w-full border-0" loading="lazy" />
+            <iframe title="Map of Mïelle L’amour" src={mapUrl} className="h-full w-full border-0" loading="lazy" />
           </div>
         </Reveal>
       ) : null}

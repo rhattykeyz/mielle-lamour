@@ -19,7 +19,7 @@ import "@/styles/site-redesign.css";
 
 /* Swap these paths for your new photos (put files in /public/brand/). */
 const PHOTOS = {
-  portrait: { src: "/brand/floral-arch.jpg", alt: "A woman on a pink sofa beneath a flower arch at Mielle L'Amour" },
+  portrait: { src: "/brand/floral-arch.jpg", alt: "Woman relaxing beneath a floral arch at Mïelle L’amour" },
   // when you have real ones, e.g. "/brand/about-portrait.jpg", "/brand/about-workspace.jpg"
 };
 
@@ -94,10 +94,18 @@ export function AboutPage() {
         </Reveal>
         <Reveal delay={80}>
           <div className="abt-story-grid">
-            <p className="abt-dropcap">{body.welcome_body}</p>
-            <div className="abt-story-cols">
-              <p>{body.hygiene_body}</p>
-              <p>{body.experience_body}</p>
+            <figure className="abt-story-photo">
+              <img
+                src="/brand/room-envelope.jpg"
+                alt="Dried flowers spilling from a white envelope lettered Mïelle L’amour"
+              />
+            </figure>
+            <div className="abt-story-copy">
+              <p className="abt-dropcap">{body.welcome_body}</p>
+              <div className="abt-story-cols">
+                <p>{body.hygiene_body}</p>
+                <p>{body.experience_body}</p>
+              </div>
             </div>
           </div>
         </Reveal>

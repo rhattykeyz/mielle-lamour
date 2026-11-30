@@ -1,11 +1,12 @@
 import { Seo } from "@/lib/seo";
+import { Link } from "react-router-dom";
 
 export function LuxuryPage() {
   return (
-    <article className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <article className="luxury-page mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <Seo
         title="Luxury"
-        description="Private, elevated beauty rituals and gifting experiences at Mielle L'Amour."
+        description="Private, elevated beauty rituals and gifting experiences at Mïelle L’amour."
         path="/luxury"
       />
 
@@ -20,21 +21,27 @@ export function LuxuryPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="/book" className="btn-gold">Book an appointment</a>
-            <a href="/contact" className="btn-ghost">Inquire</a>
+            <Link to="/events" className="btn-ghost">Plan an event</Link>
           </div>
         </div>
 
         <div className="luxury-showcase">
           <figure className="luxury-feature luxury-feature-large">
             <img
-              src="/brand/coming-soon.jpg"
-              alt="Pink butterflies beside gold lettering that reads Mielle L'Amour, Coming Soon"
+              src="/luxury/luxe-envelope-mielle-lamour.jpg"
+              alt="Mïelle L’amour floral envelope in a warm, elegant setting"
             />
           </figure>
           <figure className="luxury-feature">
             <img
-              src="/brand/gifts.jpg"
-              alt="Pink gift boxes and bags printed with Mielle L'Amour"
+              src="/luxury/luxe-corner-gold.jpg"
+              alt="Gold tufted private salon corner with crystal chandelier"
+            />
+          </figure>
+          <figure className="luxury-feature">
+            <img
+              src="/luxury/luxe-lounge-chocolate.jpg"
+              alt="Chocolate-toned luxury lounge at Mïelle L’amour"
             />
           </figure>
         </div>

@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
 import { addDays, format } from "date-fns";
 import { useServices, useStaff } from "@/hooks/usePublicData";
-import { callFunction } from "@/lib/supabase";
+import { createBooking, loadAvailability } from "@/lib/booking";
 import { formatTime } from "@/lib/format";
 import type { Slot } from "@/types";
 
@@ -16,31 +16,50 @@ export function NewBookingPage() {
   const [msg, setMsg] = useState<string | null>(null);
 
   async function loadSlots() {
-    const res = await callFunction<{ slots: Slot[] }>("availability", {
-      service_ids: selected,
-      staff_id: staffId === "any" ? null : staffId,
-      date,
-    });
-    setSlots(res.slots);
+    setMsg(null);
+    if (!selected.length) {
+      setMsg("Choose at least one service.");
+      return;
+    }
+    try {
+      const next = await loadAvailability({
+        serviceIds: selected,
+        staffId: staffId === "any" ? null : staffId,
+        date,
+      });
+      setSlots(next);
+      setSlot(null);
+      if (!next.length) setMsg("No free times on that day.");
+    } catch (err) {
+      setSlots([]);
+      setMsg(err instanceof Error ? err.message : "Could not load times");
+    }
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!slot) return;
+    if (!slot) {
+      setMsg("Choose a time.");
+      return;
+    }
     const form = new FormData(e.currentTarget);
-    const res = await callFunction<{ booking: { reference: string } }>("create-booking", {
-      service_ids: selected,
-      staff_id: staffId === "any" ? null : slot.staff_id,
-      starts_at: slot.starts_at,
-      client_name: form.get("name"),
-      client_phone: form.get("phone"),
-      client_email: form.get("email"),
-      notes: form.get("notes"),
-      consent: true,
-      policy_agreed: true,
-      source: "admin",
-    });
-    setMsg(`Saved ${res.booking.reference}`);
+    try {
+      const booking = await createBooking({
+        serviceIds: selected,
+        staffId: slot.staff_id,
+        startsAt: slot.starts_at,
+        clientName: String(form.get("name") || ""),
+        clientPhone: String(form.get("phone") || ""),
+        clientEmail: String(form.get("email") || ""),
+        notes: String(form.get("notes") || ""),
+        consent: true,
+        policyAgreed: true,
+        source: "admin",
+      });
+      setMsg(`Saved ${booking.reference}`);
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : "Could not save booking");
+    }
   }
 
   return (
@@ -85,7 +104,9 @@ export function NewBookingPage() {
             <button
               type="button"
               key={`${s.staff_id}${s.starts_at}`}
-              className={`rounded-full px-3 py-1 text-sm ${slot === s ? "bg-gold" : "bg-pink"}`}
+              className={`rounded-full px-3 py-1 text-sm ${
+                slot?.starts_at === s.starts_at && slot.staff_id === s.staff_id ? "bg-gold" : "bg-pink"
+              }`}
               onClick={() => setSlot(s)}
             >
               {formatTime(s.starts_at)}

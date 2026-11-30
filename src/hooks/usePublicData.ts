@@ -6,7 +6,7 @@ import { supabase, supabaseConfigured } from "@/lib/supabase";
 import type { PublicSettings, Service, ServiceCategory, StaffMember } from "@/types";
 
 const localSettings: PublicSettings = {
-  business_name: "Mielle L'Amour",
+  business_name: "Mïelle L’amour",
   tagline: "Nail · Beauty · Spa",
   address: "Add your salon address in Admin → Settings",
   area: "Add your area in Admin → Settings",
@@ -17,6 +17,8 @@ const localSettings: PublicSettings = {
   email: "Add your email in Admin → Settings",
   instagram: "",
   tiktok: "",
+  facebook: "",
+  snapchat: "",
   logo_url: "",
   currency: "GHS",
   timezone: "Africa/Accra",
@@ -33,7 +35,7 @@ const localSettings: PublicSettings = {
   cancellation_policy:
     "Please cancel or reschedule at least 24 hours before your appointment. [POLICY WORDING — edit in Admin]",
   privacy_notice:
-    "Mielle L'Amour collects your name, phone number and optional email so we can confirm and remind you of your appointment. We do not sell your information. [LEGAL REVIEW RECOMMENDED — Ghana Data Protection Act, 2012]",
+    "Mïelle L’amour collects your name, phone number and optional email so we can confirm and remind you of your appointment. We do not sell your information. [LEGAL REVIEW RECOMMENDED — Ghana Data Protection Act, 2012]",
 };
 
 const localReviews = [
@@ -69,21 +71,35 @@ export function usePublicSettings() {
   });
 }
 
+const MASSAGE_LINE = "VIP massage. A quiet, full-body ritual to restore and unwind.";
+
+function withMassageLine(categories: ServiceCategory[]) {
+  return categories.map((category) => {
+    if (category.slug !== "massage") return category;
+    const description = category.description?.trim() ?? "";
+    if (description === "VIP massage." || description === "VIP massage") {
+      return { ...category, description: MASSAGE_LINE };
+    }
+    return category;
+  });
+}
+
 export function useCategories() {
   return useQuery({
     queryKey: ["categories"],
     queryFn: async () => {
-      if (!supabaseConfigured) return localCategories;
+      if (!supabaseConfigured) return withMassageLine(localCategories);
       try {
         const { data, error } = await supabase
           .from("service_categories")
           .select("*")
           .eq("is_visible", true)
           .order("sort_order");
-        if (error) return localCategories;
-        return (data?.length ? data : localCategories) as ServiceCategory[];
+        if (error) return withMassageLine(localCategories);
+        const rows = (data?.length ? data : localCategories) as ServiceCategory[];
+        return withMassageLine(rows);
       } catch {
-        return localCategories;
+        return withMassageLine(localCategories);
       }
     },
   });

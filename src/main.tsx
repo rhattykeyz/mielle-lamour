@@ -9,6 +9,11 @@ import "@/index.css";
 import "./site-chrome.css";
 import "@/styles/site-redesign.css";
 import "@/styles/mielle-redesign.css";
+import "@/styles/site-experience.css";
+import "@/styles/typography.css";
+import "@/styles/footer.css";
+import "@/styles/studio-rhythm.css";
+import "@/styles/legacy-header.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -1,25 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --pink-50: #FFF5F7;
-  --pink-100: #FDE8EE;
-  --pink-200: #FAD1DE;
-  --pink-300: #F5B0C6;
-  --pink-400: #EC86A8;
-  --pink-500: #D9547E;
-  --pink-600: #C2185B;
-  --pink-700: #A3194F;
-  --pink-800: #8A2E52;
-  --gold: #C9A24B;
-  --gold-deep: #A8832F;
-  --lux-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
-  --lux-plum: #5a2a3c;
-  --lux-plum-deep: #6b2a40;
-  --lux-accent: var(--gold);
+  --pink-50: #FFF0F4;
+  --pink-100: #F8D7E0;
+  --pink-200: #E8CFC4;
+  --pink-300: #D9A3AB;
+  --pink-400: #D9A3AB;
+  --pink-500: #B76E79;
+  --pink-600: #B76E79;
+  --pink-700: #4A1F2E;
+  --pink-800: #5A464C;
+  --gold: #D9A3AB;
+  --gold-deep: #B76E79;
+  --lux-serif: "Cormorant Garamond", Georgia, serif;
+  --lux-plum: #5A464C;
+  --lux-plum-deep: #4A1F2E;
+  --lux-accent: #B76E79;
   --pink: var(--pink-200);
   --pink-petal: #FFF9FB;
   --pink-field: #FDE8EE;
@@ -28,9 +26,9 @@
   --pink-rose: #EC86A8;
   --pink-peony: #D9547E;
   --cream: var(--pink-50);
-  --card: rgba(255, 245, 247, 0.85);
-  --ink: var(--pink-800);
-  --ink-muted: var(--pink-700);
+  --card: #FFFFFF;
+  --ink: #5A464C;
+  --ink-muted: #5A464C;
   --white: #fff;
   --pink-line: var(--pink-200);
   --pink-select: var(--pink-300);
@@ -41,25 +39,31 @@
   --success: #8A2E52;
 }
 
-/* Use only the requested system fonts across public pages and admin. */
+/* Typography: Inter for body copy, Playfair Display for display headings */
 html,
-body,
+body {
+  font-family: "Montserrat", "Segoe UI", sans-serif;
+}
+
 button,
 input,
 select,
-textarea,
-.public-site,
-.public-site * {
-  font-family: Arial, Helvetica, sans-serif !important;
+textarea {
+  font-family: inherit;
 }
 
-.public-site h1,
-.public-site h2,
-.public-site h3,
-.public-site h4,
-.public-site h5,
-.public-site h6 {
-  font-family: "Bookman Old Style", "Book Antiqua", Georgia, serif !important;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-serif,
+.brand-wordmark,
+.hero-name,
+.hero-tagline {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
 }
 
 /* Public pages only. Admin routes do not render .public-site, so they keep the root colors. */
@@ -72,50 +76,35 @@ body:has(.public-site) {
   --pink-rose: var(--pink-400);
   --pink-peony: var(--pink-500);
   --cream: var(--pink-50);
-  --card: rgba(255, 245, 247, 0.85);
-  --white: #fff;
-  --pink-line: var(--pink-200);
-  --pink-select: var(--pink-200);
-  --brand: var(--pink-600);
-  --ink: var(--pink-800);
-  --ink-muted: var(--pink-700);
+  --card: #FFFFFF;
+  --white: #FFFFFF;
+  --pink-line: #E8CFC4;
+  --pink-select: #F8D7E0;
+  --brand: #B76E79;
+  --ink: #6B3044;
+  --ink-muted: #6B3044;
+  --lux-plum: #6B3044;
+  --lux-plum-deep: #4A1F2E;
+  --lux-accent: #B76E79;
+  --sc-accent: #B76E79;
+  --sc-plum: #6B3044;
+  --sc-plum-deep: #4A1F2E;
   --book: var(--pink-600);
   --book-ink: #fff;
-  background-color: var(--pink-50);
-  background-image:
-    linear-gradient(180deg, rgba(255, 245, 247, 0.56), rgba(253, 232, 238, 0.18)),
-    url("/flowers/frame.jpg");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  background-attachment: fixed;
+  background-color: #FFF0F4;
+  background-image: none;
+  background-attachment: scroll;
 }
 
+/* The rose-petal photo is the page background. The old floral frame stays off
+   so it does not cover the petals. */
 .page-scene {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.82;
-  background-color: transparent;
-  background-image: url("/flowers/frame.jpg");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  filter: saturate(0.9) contrast(1.08);
-  -webkit-mask-image: none;
-  mask-image: none;
+  display: none;
 }
 
-@media (max-width: 640px) {
-  body:has(.public-site) {
-    background-size: 180% 100%;
-    background-position: center center;
-  }
-  .page-scene {
-    opacity: 0.58;
-    background-size: cover;
-  }
+.public-site {
+  color: #6B3044;
+  background-color: transparent;
 }
 
 html {
@@ -148,15 +137,15 @@ html {
 
 body {
   margin: 0;
-  color: var(--pink-800);
+  color: #3d3036;
   background-color: var(--pink-50);
   background-image:
     radial-gradient(42rem 28rem at -8% -10%, var(--pink-100) 0%, transparent 70%),
     radial-gradient(36rem 32rem at 110% -4%, var(--pink-200) 0%, transparent 62%),
     radial-gradient(32rem 24rem at 108% 108%, var(--pink-300) 0%, transparent 60%),
     radial-gradient(28rem 22rem at -10% 100%, var(--pink-200) 0%, transparent 64%);
-  background-attachment: fixed;
-  font-family: "Outfit", "Segoe UI", sans-serif;
+  background-attachment: scroll;
+  font-family: "Montserrat", "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -170,7 +159,7 @@ button,
 input,
 textarea,
 select {
-  color: var(--pink-800);
+  color: #3d3036;
 }
 
 ::selection {
@@ -182,15 +171,16 @@ h1,
 h2,
 h3,
 .font-serif {
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--pink-700);
+  letter-spacing: 0;
+  color: #4A1F2E;
 }
 
 .script {
-  font-family: "Great Vibes", cursive;
-  font-weight: 400;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
 }
 
 a:focus-visible,
@@ -203,15 +193,18 @@ textarea:focus-visible {
 }
 
 .btn-gold {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition;
-  background: var(--pink-600);
-  color: #fff;
-  box-shadow: 0 12px 26px rgba(194, 24, 91, 0.18);
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition;
+  background: linear-gradient(135deg, #F4B6C8, #B76E79);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 24px rgba(183, 110, 121, 0.35);
 }
-.btn-gold:hover {
-  background: var(--pink-700);
-  color: #fff;
-  box-shadow: 0 14px 28px rgba(194, 24, 91, 0.24);
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #F8C9D6, #C4848E);
+  color: #FFFFFF;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(183, 110, 121, 0.4);
 }
 .btn-gold:disabled {
   opacity: 0.55;
@@ -220,33 +213,39 @@ textarea:focus-visible {
 
 .btn-ghost {
   @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition;
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  color: #fff;
-  background: transparent;
+  border: 1.5px solid #B76E79;
+  color: #B76E79;
+  background: #FFFFFF;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(194, 24, 91, 0.06);
 }
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(255, 255, 255, 0.92);
-  color: var(--pink-600);
+  background: #FFFFFF;
+  border-color: #D9A3AB;
+  color: #B76E79;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(194, 24, 91, 0.12);
 }
 .public-site .btn-ghost {
-  border-color: var(--pink-600);
-  color: var(--pink-600);
-  background: rgba(255, 245, 247, 0.58);
+  border: 1.5px solid #B76E79;
+  color: #B76E79;
+  background: #FFFFFF;
 }
 .public-site .btn-ghost:hover {
-  background: var(--pink-100);
-  border-color: var(--pink-600);
-  color: var(--pink-600);
+  background: #FFFFFF;
+  border-color: #D9A3AB;
+  color: #B76E79;
 }
 
 .card {
   position: relative;
-  background: rgba(255, 245, 247, 0.82);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--pink-200);
+  background: #FFFFFF;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #E8CFC4;
   border-radius: 1.6rem;
-  box-shadow: 0 18px 40px rgba(194, 24, 91, 0.08);
+  box-shadow: 0 16px 36px rgba(138, 46, 82, 0.07);
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.45s ease,
@@ -255,111 +254,66 @@ textarea:focus-visible {
 }
 .card:hover {
   transform: translateY(-4px);
-  background: rgba(255, 245, 247, 0.94);
-  border-color: var(--pink-300);
-  box-shadow: 0 24px 46px rgba(194, 24, 91, 0.12);
+  background: #FFFFFF;
+  border-color: #E8CFC4;
+  box-shadow: 0 22px 48px rgba(138, 46, 82, 0.14);
 }
 
 .site-header {
-  background: rgba(253, 232, 238, 0.94);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--pink-200);
+  background: #F8D7E0;
+  border-bottom: 1px solid #E8CFC4;
   box-shadow: 0 10px 24px rgba(194, 24, 91, 0.06);
   transition: all 0.35s ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(253, 232, 238, 0.98);
+  background: #F8D7E0;
   box-shadow: 0 10px 22px rgba(194, 24, 91, 0.08);
-  border-bottom-color: var(--pink-200);
+  border-bottom-color: rgba(194, 24, 91, 0.16);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+  backdrop-filter: saturate(140%) blur(16px);
 }
 
 .site-header.is-scrolled .chanel-bar {
-  min-height: 4.1rem;
-  padding-top: 0.35rem;
-  padding-bottom: 0.15rem;
+  min-height: 0;
+  padding: 8px 16px;
 }
 
-.chanel-logo {
+.chanel-bar {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  min-height: 0;
+  padding: 12px 16px;
+  transition: padding 0.35s ease;
+}
+.chanel-logo {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: var(--pink-600);
   text-decoration: none;
 }
-
 .chanel-logo .brand-mark {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 52px;
+  height: 52px;
   border-radius: 999px;
   object-fit: cover;
   box-shadow: none;
 }
-
 .chanel-logo .brand-wordmark {
   display: block;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
-  font-size: clamp(2rem, 2.6vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 0.9;
-  color: var(--pink-600);
-  text-align: center;
-}
-
-.chanel-nav {
-  display: none;
-  width: 100%;
-  justify-content: center;
-  padding: 0.5rem 1rem 0.8rem;
-}
-
-.chanel-nav .nav-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.15rem;
-}
-
-.chanel-nav .nav-link {
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-}
-
-.site-header .nav-book {
-  margin-left: 0.25rem;
-}
-
-.chanel-bar {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  min-height: 6rem;
-  padding: 0.9rem 1.25rem 0.2rem;
-  transition: all 0.35s ease;
-}
-.chanel-bar {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  min-height: 5.5rem;
-  padding: 0.85rem 1.25rem 0.2rem;
-  transition: all 0.35s ease;
-}
-.chanel-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--pink-600);
-  text-decoration: none;
-}
-.chanel-logo .brand-mark {
-  width: 3.1rem;
-  height: 3.1rem;
-  border-radius: 999px;
-  object-fit: cover;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #4A1F2E;
+  text-align: left;
+  white-space: nowrap;
 }
 .chanel-nav {
   display: none;
@@ -368,7 +322,14 @@ textarea:focus-visible {
   padding: 0.7rem 1rem 0.85rem;
 }
 .chanel-nav .nav-links {
-  gap: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem 2rem;
+}
+.chanel-nav .nav-link {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
 }
 .chanel-menu {
   position: absolute;
@@ -378,24 +339,30 @@ textarea:focus-visible {
   padding-left: 0;
   padding-right: 0;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1180px) {
   .chanel-nav {
     display: flex;
   }
   .chanel-nav .nav-links {
-    gap: 0.95rem;
+    gap: 0.4rem 0.75rem;
+    max-width: none;
+    flex-wrap: nowrap;
+    row-gap: 0;
   }
   .chanel-nav .nav-link {
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+  .site-header .nav-book {
+    margin-left: 0;
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1360px) {
   .chanel-nav .nav-links {
-    gap: 1.2rem;
+    gap: 0.45rem 1rem;
   }
   .chanel-nav .nav-link {
-    font-size: 0.74rem;
+    font-size: 13px;
     letter-spacing: 0.12em;
   }
 }
@@ -419,10 +386,6 @@ textarea:focus-visible {
   transition: color 0.45s ease;
 }
 
-.site-header .nav-book {
-  margin-left: 0.5rem;
-}
-.nav-link:hover,
 .nav-link.is-active {
   color: var(--pink-800);
 }
@@ -448,10 +411,10 @@ textarea:focus-visible {
 }
 .site-header .nav-book {
   padding: 0.72rem 1.3rem;
-  font-family: "Outfit", "Segoe UI", sans-serif;
+  font-family: "Montserrat", "Segoe UI", sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   line-height: 1;
   text-transform: uppercase;
   border-radius: 999px;
@@ -485,7 +448,7 @@ textarea:focus-visible {
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  font-family: Outfit, system-ui, sans-serif;
+  font-family: "Montserrat", "Segoe UI", sans-serif;
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -502,7 +465,7 @@ textarea:focus-visible {
   min-height: 0;
   overflow: hidden;
 }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .site-menu-panel {
     display: grid;
     grid-template-rows: 0fr;
@@ -549,9 +512,10 @@ textarea:focus-visible {
 }
 .site-menu .nav-link {
   border-bottom: 1px solid rgba(140, 116, 90, 0.35);
+  font-family: "Montserrat", "Segoe UI", sans-serif;
   font-size: 0.92rem;
-  letter-spacing: 0.16em;
-  padding: 0.95rem 0.1rem;
+  letter-spacing: 0.18em;
+  padding: 1.25rem 0.15rem;
 }
 .site-menu .nav-link.is-active span {
   border-bottom: 1.5px solid var(--brand, var(--pink-700));
@@ -602,22 +566,6 @@ textarea:focus-visible {
   background-image: radial-gradient(ellipse at 88% 100%, rgba(228, 211, 187, 0.55), transparent 55%);
 }
 
-/* One floral frame. The pale center is masked so the petal pink shows through. */
-.page-scene {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.8;
-  background-color: transparent;
-  background-image: url("/flowers/frame.jpg");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  filter: saturate(0.92) contrast(1.08);
-  -webkit-mask-image: none;
-  mask-image: none;
-}
 
 .social-icon {
   display: inline-flex;
@@ -679,7 +627,8 @@ textarea:focus-visible {
 
 /* Sparkles stay visible when motion is reduced. Only the twinkle loops. */
 .sparkle {
-  position: absolute;
+  position: fixed;
+  z-index: 2;
   width: 9px;
   height: 9px;
   background: var(--pink-line);
@@ -699,11 +648,7 @@ textarea:focus-visible {
   pointer-events: none;
 }
 .sparkle-field {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  pointer-events: none;
+  display: contents;
 }
 .sp-a { top: 18%; left: 0.35rem; }
 .sp-b { top: 32%; right: 0.4rem; }
@@ -745,13 +690,14 @@ textarea:focus-visible {
 .home-script {
   margin: 0;
   color: var(--ink);
-  font-family: "Great Vibes", cursive;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
   font-size: clamp(1.85rem, 3vw, 2.65rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
 }
 .home-page {
-  background: linear-gradient(180deg, #fffaf8 0%, #fff7f5 35%, #fdf5f3 100%);
+  background: transparent;
 }
 .home-hero,
 .services-hero {
@@ -798,13 +744,21 @@ textarea:focus-visible {
 }
 
 .hero-stage-copy .page-kicker,
-.hero-stage-copy .hero-kicker,
+.hero-stage-copy .hero-kicker {
+  color: #B76E79;
+}
 .hero-stage-copy .home-hero-title,
-.hero-stage-copy .hero-tagline,
-.hero-stage-copy p,
-.hero-stage-copy .btn-ghost,
+.hero-stage-copy .hero-tagline {
+  color: #4A1F2E;
+}
+.hero-stage-copy p {
+  color: #6B3044;
+}
 .hero-stage-copy .btn-gold {
-  color: #FFF5F7;
+  color: #FFFFFF;
+}
+.hero-stage-copy .btn-ghost {
+  color: #B76E79;
 }
 
 .hero-stage-services .hero-stage-copy {
@@ -905,7 +859,7 @@ textarea:focus-visible {
 .home-hero-title {
   margin: 0.2rem 0 0;
   max-width: 800px;
-  color: #FFF5F7;
+  color: #4A1F2E;
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 600;
   font-style: normal;
@@ -1337,7 +1291,10 @@ textarea:focus-visible {
     align-items: center;
   }
   .luxury-showcase {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .luxury-feature-large {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1386,7 +1343,7 @@ textarea:focus-visible {
   align-items: stretch;
   gap: 1.35rem;
   padding: 1.3rem;
-  border: 1px solid rgba(201, 162, 75, 0.2);
+  border: 1px solid rgba(196, 92, 130, 0.2);
   border-radius: 2rem;
   background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(253,245,247,0.9));
   box-shadow: none;
@@ -1495,6 +1452,12 @@ textarea:focus-visible {
   border-radius: 1.2rem;
   border: 1px solid rgba(177, 106, 130, 0.12);
   background: rgba(255,255,255,0.48);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.faq-item:hover,
+.faq-item.is-open {
+  border-color: rgba(194, 24, 91, 0.28);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .faq-item h3 {
@@ -1503,10 +1466,55 @@ textarea:focus-visible {
   color: var(--ink);
 }
 
+.faq-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-mark {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  color: var(--pink-600);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: center;
+}
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
 .faq-item p {
-  margin: 0.5rem 0 0;
+  margin: 0;
+  padding-top: 0.7rem;
   color: var(--ink-muted);
   line-height: 1.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-panel {
+    transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .faq-mark {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+.faq-item.is-open .faq-mark {
+  transform: rotate(180deg);
 }
 .home-about-photos {
   display: grid;
@@ -1651,9 +1659,9 @@ input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid rgba(201, 162, 75, 0.45);
-  background: var(--white);
-  color: var(--ink);
+  border: 1px solid #E8CFC4;
+  background: #FFFFFF;
+  color: #5A464C;
   border-radius: 0.75rem;
   padding: 0.7rem 0.9rem;
 }
@@ -1821,20 +1829,20 @@ label {
   padding: 0.72rem 1.15rem;
   border-radius: 999px;
   background: var(--gold);
-  color: #2a1f12;
-  font-family: "Outfit", "Segoe UI", sans-serif;
+  color: #6b2a40;
+  font-family: "Montserrat", "Segoe UI", sans-serif;
   font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 10px 22px rgba(149, 107, 38, 0.14);
+  box-shadow: 0 10px 22px rgba(176, 70, 110, 0.16);
 }
 
 .menu-book:hover {
   background: var(--gold-deep);
   color: #fff8ee;
-  box-shadow: 0 12px 24px rgba(149, 107, 38, 0.18);
+  box-shadow: 0 12px 24px rgba(176, 70, 110, 0.18);
 }
 
 .menu-foot {
@@ -1899,20 +1907,16 @@ label {
 
 /* Four butterflies along the margins, behind the type. Still when motion is reduced. */
 .butterfly-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
+  display: contents;
 }
 .bf {
   --drift: 0.2rem;
-  position: absolute;
+  position: fixed;
+  z-index: 1;
   display: block;
   width: 1.35rem;
   pointer-events: none;
   opacity: 0.82;
-  filter: drop-shadow(0 8px 8px rgba(90, 40, 52, 0.14));
 }
 .bf svg {
   display: block;
@@ -2026,6 +2030,51 @@ label {
 
 /* Public pages only. Admin keeps the plain cream controls. */
 @media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .wa-float {
+    animation: wa-bob 3.4s ease-in-out infinite;
+  }
+  .wa-float:hover {
+    animation: none;
+    transform: translateY(-4px) scale(1.06);
+  }
+  .home-frame img,
+  .home-about-perfume img,
+  .brand-photo img,
+  .atmosphere-figure img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-frame:hover img,
+  .home-about-perfume:hover img,
+  .brand-photo:hover img,
+  .atmosphere-figure:hover img {
+    transform: scale(1.06);
+  }
+  .brand-mark {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .chanel-logo:hover .brand-mark,
+  a:hover .brand-mark {
+    transform: scale(1.06) rotate(-2deg);
+  }
+  .public-site .btn-gold:active:not(:disabled),
+  .public-site .btn-ghost:active,
+  .public-site .svc-book:active {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wa-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .public-site .reveal .gold-line,
   .public-site .reveal .salon-mark,
   .public-site .reveal .about-rule,
@@ -2113,10 +2162,10 @@ label {
 .public-site .salon-menu,
 .public-site .menu-table,
 .public-site .offer-card {
-  background-color: var(--pink-100);
+  background-color: #FFFFFF;
   background-image: none;
-  border: 1px solid rgba(194, 24, 91, 0.16);
-  color: var(--pink-600);
+  border: 1px solid #E8CFC4;
+  color: #6B3044;
   box-shadow: none;
 }
 .public-site .about-sheet,
@@ -2138,10 +2187,12 @@ label {
 .public-site .menu-section-title,
 .public-site .menu-name,
 .public-site .menu-price,
-.public-site .brand-wordmark {
-  font-family: Arial, Helvetica, sans-serif;
+.public-site .brand-wordmark,
+.public-site .hero-name,
+.public-site .hero-tagline {
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 .public-site h1,
 .public-site h2,
@@ -2157,32 +2208,43 @@ label {
 .public-site h2 .text-gold-deep,
 .public-site h3 .text-gold,
 .public-site h3 .text-gold-deep {
-  color: var(--pink-700);
-  font-weight: 700;
+  color: #4A1F2E;
+  font-weight: 600;
 }
 .public-site .btn-gold,
 .public-site .btn-ghost,
 .public-site .menu-book {
-  background: transparent;
-  color: var(--pink-600);
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 0.1rem 0;
-  font-weight: 400;
-  letter-spacing: 0.16em;
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .public-site .btn-gold,
 .public-site .menu-book {
-  border-bottom: 1px solid var(--pink-600);
+  background: linear-gradient(135deg, #F4B6C8, #B76E79);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 24px rgba(183, 110, 121, 0.35);
+}
+.public-site .btn-ghost {
+  border: 1.5px solid #B76E79;
+  color: #B76E79;
+  background: #FFFFFF;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .public-site .btn-gold:hover:not(:disabled),
-.public-site .btn-ghost:hover,
 .public-site .menu-book:hover {
-  background: transparent;
-  color: var(--pink-600);
-  transform: none;
+  background: linear-gradient(135deg, #F8C9D6, #C4848E);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 12px 30px rgba(183, 110, 121, 0.4);
+}
+.public-site .btn-ghost:hover {
+  background: #FFFFFF;
+  border-color: #D9A3AB;
+  color: #B76E79;
 }
 .home-page h1::before {
   content: none;
@@ -2205,7 +2267,7 @@ label {
   color: var(--ink);
 }
 .public-site .brand-wordmark {
-  color: var(--pink-600);
+  color: #4A1F2E;
   letter-spacing: 0.03em;
 }
 .public-site .chanel-logo .brand-wordmark {
@@ -2431,7 +2493,7 @@ label {
   overflow: hidden;
   padding: 0.55rem 1rem 0.55rem 0.55rem;
   border: 1px solid rgba(138, 46, 82, 0.14);
-  border-left: 4px solid var(--gold, #C9A24B);
+  border-left: 4px solid var(--gold, #E7A0B8);
   border-radius: 1.4rem;
   background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(251,238,243,0.92));
   box-shadow: none;
@@ -2455,9 +2517,9 @@ label {
 }
 .offer-line-name {
   display: inline-block;
-  font-family: "Georgia", "Times New Roman", serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.04em;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--brand, var(--pink-700));
 }
@@ -2721,15 +2783,18 @@ label {
 
   .home-page .hero-stage-copy .home-hero-title,
   .home-page .hero-stage-copy .hero-name,
-  .home-page .hero-stage-copy .hero-tagline,
-  .home-page .hero-stage-copy .btn-gold,
-  .home-page .hero-stage-copy .btn-ghost {
-    color: #fff5f7;
+  .home-page .hero-stage-copy .hero-tagline {
+    color: #4A1F2E;
   }
 
-  .home-page .hero-stage-copy .btn-gold,
+  .home-page .hero-stage-copy .btn-gold {
+    color: #FFFFFF;
+    border-bottom-color: #B76E79;
+  }
+
   .home-page .hero-stage-copy .btn-ghost {
-    border-bottom-color: #fff5f7;
+    color: #B76E79;
+    border-bottom-color: #B76E79;
   }
 
   .lux-title-main {

@@ -46,6 +46,8 @@ export type PublicSettings = {
   email: string;
   instagram: string;
   tiktok: string;
+  facebook: string;
+  snapchat: string;
   opening_hours: Record<
     string,
     { label: string; open: boolean; start: string; end: string }

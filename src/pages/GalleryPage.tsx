@@ -1,14 +1,16 @@
 /**
  * GALLERY PAGE: LAYOUT MAP (top to bottom)
  *   1. HERO ........ "The Gallery"                          (.gal-hero)
- *   2. FILTERS ..... pills: All + categories                 (.gal-filters / .gal-pill)
- *   3. MASONRY ..... 2 / 3 / 4 column photo grid             (.gal-masonry > .gal-item > .gal-tile)
- *   4. LIGHTBOX .... full-screen viewer, prev/next, counter, close (.gal-lightbox)
+ *   2. ATMOSPHERE .. cherry blossoms, beside the title        (.gal-intro > .atmosphere-figure)
+ *   3. FILTERS ..... pills: All + categories                 (.gal-filters / .gal-pill)
+ *   4. MASONRY ..... 2 / 3 / 4 column photo grid             (.gal-masonry > .gal-item > .gal-tile)
+ *   5. LIGHTBOX .... full-screen viewer, prev/next, counter, close (.gal-lightbox)
  *        keyboard: arrows + Esc.  touch: swipe left/right.
  * CSS: src/styles/site-redesign.css -> "3. GALLERY PAGE"
  * Data logic (Supabase images, local fallback photos, categories) is unchanged.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Reveal } from "@/components/motion/Reveal";
 import { useGallery } from "@/hooks/usePublicData";
 import { localNailPhotos } from "@/lib/localGallery";
@@ -24,6 +26,7 @@ export function GalleryPage() {
   const [filter, setFilter] = useState<string>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const openedAt = useRef(0);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const uploaded = data?.images ?? [];
   const usingLocal = uploaded.length === 0;
@@ -41,7 +44,7 @@ export function GalleryPage() {
     return list.map((i) => ({
       id: String(i.id),
       url: publicUrl(i.storage_path),
-      alt: i.alt || "Mielle L'Amour gallery",
+      alt: i.alt || "Mïelle L’amour gallery",
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter, uploaded, usingLocal]);
@@ -72,13 +75,16 @@ export function GalleryPage() {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     };
-    const prevOverflow = document.body.style.overflow;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     closeRef.current?.focus();
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
     };
   }, [open, step]);
 
@@ -89,16 +95,26 @@ export function GalleryPage() {
 
   return (
     <div className="gallery-page">
-      <Seo title="Gallery" description="Nail art, beauty and spa work from Mielle L'Amour in Accra." path="/gallery" />
+      <Seo title="Gallery" description="Nail art, beauty and spa work from Mïelle L’amour in Accra." path="/gallery" />
 
-      <Reveal>
-        <header className="gal-hero">
-          <p className="gal-kicker">Mielle L&apos;Amour</p>
-          <h1 className="gal-title">The Gallery</h1>
-          <div className="gal-rule" aria-hidden />
-          <p className="gal-sub">Every set is made by hand, with precision and care. Tap a photo to see it up close.</p>
-        </header>
-      </Reveal>
+      <div className="gal-intro">
+        <Reveal>
+          <header className="gal-hero">
+            <p className="gal-kicker">Mïelle L’amour</p>
+            <h1 className="gal-title">The Gallery</h1>
+            <div className="gal-rule" aria-hidden />
+            <p className="gal-sub">Every set is made by hand, with precision and care. Tap a photo to see it up close.</p>
+          </header>
+        </Reveal>
+
+        <figure className="atmosphere-figure">
+          <img
+            className="is-blossoms"
+            src="/brand/blossoms.jpg"
+            alt="Pink cherry blossoms with water droplets"
+          />
+        </figure>
+      </div>
 
       <div className="gal-filters" role="tablist" aria-label="Gallery categories">
         <button
@@ -133,7 +149,10 @@ export function GalleryPage() {
               <button
                 type="button"
                 className="gal-tile"
-                onClick={() => setActiveIndex(i)}
+                onClick={() => {
+                  openedAt.current = Date.now();
+                  setActiveIndex(i);
+                }}
                 aria-label={`Open photo ${i + 1} of ${count}`}
               >
                 <img src={photo.url} alt={visibleCopy(photo.alt)} loading="lazy" />
@@ -147,13 +166,17 @@ export function GalleryPage() {
         </div>
       )}
 
-      {current ? (
+      {current
+        ? createPortal(
         <div
           className="gal-lightbox"
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
-          onClick={() => setActiveIndex(null)}
+          onClick={() => {
+            if (Date.now() - openedAt.current < 500) return;
+            setActiveIndex(null);
+          }}
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0].clientX;
           }}
@@ -190,7 +213,7 @@ export function GalleryPage() {
             </button>
           ) : null}
           <figure className="gal-stage" onClick={(e) => e.stopPropagation()}>
-            <img src={current.url} alt={visibleCopy(current.alt)} />
+            <img key={current.id} className="gal-stage-photo" src={current.url} alt={visibleCopy(current.alt)} />
             <figcaption>
               {(activeIndex ?? 0) + 1} / {count}
             </figcaption>
@@ -208,8 +231,10 @@ export function GalleryPage() {
               ›
             </button>
           ) : null}
-        </div>
-      ) : null}
+        </div>,
+          document.body,
+        )
+        : null}
     </div>
   );
 }

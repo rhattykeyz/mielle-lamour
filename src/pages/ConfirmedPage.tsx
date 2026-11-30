@@ -14,8 +14,17 @@ type Booking = {
   mobile_money: { network?: string; name?: string; number?: string; instructions?: string } | null;
 };
 
+function savedBooking() {
+  try {
+    const raw = sessionStorage.getItem("mielle-last-booking");
+    return raw ? (JSON.parse(raw) as Booking) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function ConfirmedPage() {
-  const booking = (useLocation().state as { booking?: Booking } | null)?.booking;
+  const booking = (useLocation().state as { booking?: Booking } | null)?.booking ?? savedBooking();
 
   if (!booking) {
     return (
@@ -30,8 +39,8 @@ export function ConfirmedPage() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-12">
-      <Seo title="Booking confirmed" description="Your Mielle L'Amour appointment details." path="/book/confirmed" />
-      <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">Mielle L'Amour</p>
+      <Seo title="Booking confirmed" description="Your Mïelle L’amour appointment details." path="/book/confirmed" />
+      <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">Mïelle L’amour</p>
       <h1 className="font-serif text-5xl">
         {booking.status === "pending_deposit" ? "Almost yours" : "You are booked"}
       </h1>

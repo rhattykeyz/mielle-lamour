@@ -3,8 +3,8 @@
 type Tone = "gold" | "blush";
 
 const tones: Record<Tone, { fill: string; veil: string; line: string }> = {
-  gold: { fill: "#C9A24B", veil: "#FFF8EE", line: "#8C6A24" },
-  blush: { fill: "#E89AAB", veil: "#FFF8EE", line: "#A8832F" },
+  gold: { fill: "#D46B90", veil: "#FFF5F8", line: "#8E3E5C" },
+  blush: { fill: "#E89AAB", veil: "#FFF5F8", line: "#C45C82" },
 };
 
 function ButterflyMark({ tone }: { tone: Tone }) {

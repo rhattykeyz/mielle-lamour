@@ -95,6 +95,7 @@ export function ServicesPage() {
   const { data: categories } = useCategories();
   const { data: services } = useServices();
   const [active, setActive] = useState<string>("");
+  const [search, setSearch] = useState("");
 
   const sections = [...(categories ?? [])]
     .sort((a, b) => a.sort_order - b.sort_order)
@@ -104,13 +105,54 @@ export function ServicesPage() {
     }))
     .filter((section) => section.lines.length > 0);
 
-  const firstSlug = sections[0]?.category.slug ?? "";
-  const slugKey = sections.map((s) => s.category.slug).join("|");
+  const normalizedSearch = search.trim().toLocaleLowerCase();
+  const searchTerms = normalizedSearch.split(/\s+/).filter(Boolean);
+  const visibleSections = sections
+    .map(({ category, lines }) => {
+      const categorySearchText = `${category.name} ${category.description ?? ""}`.toLocaleLowerCase();
+      const categoryMatches =
+        searchTerms.length > 0 && searchTerms.every((term) => categorySearchText.includes(term));
+      const matchingLines = searchTerms.length > 0 && !categoryMatches
+        ? lines.filter((line) => {
+            const offers = [line.basic, line.vip, line.solo].filter(
+              (service): service is Service => Boolean(service),
+            );
+            const searchText = [
+              line.name,
+              ...lineNotes(line),
+              ...offers.flatMap((service) => [
+                service.name,
+                service.description ?? "",
+                service.price_ghs.toString(),
+                menuMoney(service.price_ghs).amount,
+                service.price_from ? "from" : "",
+                serviceTier(service.name) ?? "",
+              ]),
+            ]
+              .join(" ")
+              .toLocaleLowerCase();
+            return searchTerms.every((term) => searchText.includes(term));
+          })
+        : lines;
+      return { category, lines: matchingLines };
+    })
+    .filter((section) => section.lines.length > 0);
+
+  const totalCount = sections.reduce((count, section) => count + section.lines.length, 0);
+  const resultCount = visibleSections.reduce((count, section) => count + section.lines.length, 0);
+  const menuReady = categories !== undefined && services !== undefined;
+  const firstSlug = visibleSections[0]?.category.slug ?? "";
+  const slugKey = visibleSections.map((section) => section.category.slug).join("|");
 
   // highlight the tab for the section currently in view
   useEffect(() => {
-    if (!sections.length) return;
-    setActive((current) => current || firstSlug);
+    if (!visibleSections.length) {
+      setActive("");
+      return;
+    }
+    setActive((current) =>
+      visibleSections.some(({ category }) => category.slug === current) ? current : firstSlug,
+    );
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -120,7 +162,7 @@ export function ServicesPage() {
       },
       { rootMargin: "-30% 0px -55% 0px" },
     );
-    sections.forEach(({ category }) => {
+    visibleSections.forEach(({ category }) => {
       const el = document.getElementById(`menu-${category.slug}`);
       if (el) observer.observe(el);
     });
@@ -137,21 +179,41 @@ export function ServicesPage() {
     <div className="services-page">
       <Seo
         title="Services & prices"
-        description="Nail treatments, footcare and massage at Mielle L'Amour in Accra. Basic and VIP prices in Ghana cedis. Book online, pay in person."
+        description="Nail treatments, footcare and massage at Mïelle L’amour in Accra. Basic and VIP prices in Ghana cedis. Book online, pay in person."
         path="/services"
       />
 
       <header className="svc-hero">
-        <p className="svc-kicker">Mielle L&apos;Amour</p>
+        <p className="svc-kicker">Mïelle L’amour</p>
         <h1 className="svc-title">Our Services</h1>
         <p className="svc-tagline">{PRICE_LIST_TAGLINE}</p>
         <p className="svc-sub">Basic and VIP prices in Ghana cedis. Book online, pay in person at the salon.</p>
       </header>
 
-      {sections.length ? (
+      <div className="svc-discovery">
+        <label className="svc-search-label" htmlFor="service-search">Find your treatment</label>
+        <input
+          id="service-search"
+          className="svc-search-input"
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Try manicure, massage or VIP"
+          autoComplete="off"
+        />
+        {menuReady ? (
+          <p className="svc-search-count" aria-live="polite">
+            {normalizedSearch
+              ? `${resultCount} ${resultCount === 1 ? "treatment" : "treatments"} found`
+              : `${totalCount} treatments to explore`}
+          </p>
+        ) : null}
+      </div>
+
+      {visibleSections.length ? (
         <nav className="svc-tabs" aria-label="Service categories">
           <div className="svc-tabs-inner">
-            {sections.map(({ category }) => (
+            {visibleSections.map(({ category }) => (
               <button
                 key={category.id}
                 type="button"
@@ -166,8 +228,18 @@ export function ServicesPage() {
         </nav>
       ) : null}
 
+      {menuReady && normalizedSearch && !visibleSections.length ? (
+        <div className="svc-empty" role="status">
+          <h2 className="svc-empty-title">No treatments found</h2>
+          <p>Try another name, category, price or tier.</p>
+          <button type="button" className="svc-clear-search" onClick={() => setSearch("")}>
+            Clear search
+          </button>
+        </div>
+      ) : null}
+
       <div className="svc-sections">
-        {sections.map(({ category, lines }) => {
+        {visibleSections.map(({ category, lines }) => {
           const showAccent = category.slug === "nail-treatments" && accent;
           return (
             <section key={category.id} id={`menu-${category.slug}`} className="svc-section">

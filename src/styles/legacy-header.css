@@ -1,0 +1,171 @@
+html body .public-site header.site-header {
+  height: 84px !important;
+  background: rgba(255, 239, 244, 0.88) !important;
+  border-bottom: 1px solid rgba(183, 110, 121, 0.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(130%) !important;
+  backdrop-filter: blur(16px) saturate(130%) !important;
+}
+
+html body .public-site header.site-header .chanel-bar {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  grid-template-rows: 48px 32px !important;
+  width: 100% !important;
+  height: 84px !important;
+  min-height: 84px !important;
+  margin: 0 !important;
+  padding: 2px clamp(1rem, 3vw, 2.5rem) 0 !important;
+  gap: 0 !important;
+}
+
+html body .public-site header.site-header a.chanel-logo {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.1rem !important;
+  margin: 0 auto !important;
+}
+
+html body .public-site header.site-header img.brand-mark {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+html body .public-site header.site-header .brand-name {
+  color: #4a1f2e !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+html body .public-site header.site-header .header-end {
+  display: contents !important;
+}
+
+html body .public-site header.site-header nav.header-nav {
+  grid-column: 1 / 4 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html body .public-site header.site-header nav.header-nav .nav-links {
+  justify-content: center !important;
+  gap: clamp(0.75rem, 1.8vw, 1.65rem) !important;
+}
+
+html body .public-site header.site-header nav.header-nav a.nav-link {
+  color: rgba(74, 31, 46, 0.82) !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase !important;
+}
+
+html body .public-site header.site-header nav.header-nav a.nav-link.is-active {
+  color: #4a1f2e !important;
+}
+
+html body .public-site header.site-header .header-book {
+  position: absolute !important;
+  right: clamp(1rem, 3vw, 2.5rem) !important;
+  bottom: 7px !important;
+  display: inline-flex !important;
+  min-height: 22px !important;
+  padding: 0.35rem 0.7rem !important;
+  font-size: 0.52rem !important;
+}
+
+html body .public-site header.site-header .theme-toggle {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: start !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  margin-top: 2px !important;
+}
+
+html body .public-site header.site-header .menu-toggle.header-menu-only {
+  display: none !important;
+}
+
+@media (max-width: 1100px) {
+  html body .public-site header.site-header,
+  html body .public-site header.site-header .chanel-bar {
+    height: 76px !important;
+    min-height: 76px !important;
+  }
+
+  html body .public-site header.site-header .chanel-bar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    grid-template-rows: 1fr !important;
+    padding-inline: 1rem !important;
+  }
+
+  html body .public-site header.site-header a.chanel-logo {
+    grid-area: 1 / 2 !important;
+  }
+
+  html body .public-site header.site-header .header-end {
+    position: absolute !important;
+    top: 50% !important;
+    right: 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    transform: translateY(-50%) !important;
+  }
+
+  html body .public-site header.site-header nav.header-nav,
+  html body .public-site header.site-header .header-book {
+    display: none !important;
+  }
+
+  html body .public-site header.site-header .theme-toggle,
+  html body .public-site header.site-header .menu-toggle.header-menu-only {
+    position: static !important;
+    display: inline-flex !important;
+    width: 2.25rem !important;
+    min-width: 2.25rem !important;
+    height: 2.25rem !important;
+    min-height: 2.25rem !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  html body .public-site header.site-header .menu-toggle.header-menu-only {
+    padding-inline: 0 !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 420px) {
+  html body .public-site header.site-header img.brand-mark {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  html body .public-site header.site-header .brand-name {
+    font-size: 0.95rem !important;
+  }
+
+  html body .public-site header.site-header .header-end {
+    right: 0.6rem !important;
+    gap: 0.2rem !important;
+  }
+}

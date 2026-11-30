@@ -1,26 +1,13 @@
 import { FormEvent, useMemo, useState } from "react";
+import type { ChangeEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Reveal } from "@/components/motion/Reveal";
 import { addDays, format } from "date-fns";
 import { useCategories, usePublicSettings, useServices, useStaff } from "@/hooks/usePublicData";
-import { callFunction } from "@/lib/supabase";
+import { createBooking, loadAvailability, uploadInspiration } from "@/lib/booking";
 import { formatTime, money, realValue, visibleCopy } from "@/lib/format";
 import { Seo } from "@/lib/seo";
 import type { Slot } from "@/types";
-
-type Created = {
-  id: string;
-  reference: string;
-  status: string;
-  starts_at: string;
-  ends_at: string;
-  total_price: number;
-  deposit_required: boolean;
-  deposit_amount: number;
-  deposit_hold_until: string | null;
-  manage_token: string;
-  mobile_money: { network?: string; name?: string; number?: string; instructions?: string } | null;
-};
 
 export function BookPage() {
   const [params] = useSearchParams();
@@ -42,6 +29,8 @@ export function BookPage() {
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [inspo, setInspo] = useState<File | null>(null);
+  const [inspoPreview, setInspoPreview] = useState("");
 
   const chosen = (services ?? []).filter((s) => selected.includes(s.id));
   const total = chosen.reduce((a, s) => a + Number(s.price_ghs), 0);
@@ -52,23 +41,30 @@ export function BookPage() {
       .filter((g) => g.items.length);
   }, [categories, services]);
 
+  function clearTimes() {
+    setSlots([]);
+    setSlot(null);
+  }
+
   async function loadSlots() {
     setError(null);
     setSlot(null);
     if (!selected.length) {
+      setSlots([]);
       setError("Choose at least one service.");
       return;
     }
     setLoadingSlots(true);
     try {
-      const res = await callFunction<{ slots: Slot[] }>("availability", {
-        service_ids: selected,
-        staff_id: staffId === "any" ? null : staffId,
+      const next = await loadAvailability({
+        serviceIds: selected,
+        staffId: staffId === "any" ? null : staffId,
         date,
       });
-      setSlots(res.slots);
-      if (!res.slots.length) setError("No free times on that day. Try another date or stylist.");
+      setSlots(next);
+      if (!next.length) setError("No free times on that day. Try another date or stylist.");
     } catch (err) {
+      setSlots([]);
       setError(err instanceof Error ? err.message : "Could not load times");
     } finally {
       setLoadingSlots(false);
@@ -77,27 +73,41 @@ export function BookPage() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!selected.length) {
+      setError("Choose at least one service.");
+      return;
+    }
     if (!slot) {
       setError("Please choose a time.");
       return;
     }
     const form = new FormData(e.currentTarget);
+    if (String(form.get("company_fax") || "").trim()) {
+      setError("Could not complete booking");
+      return;
+    }
     setSubmitting(true);
     setError(null);
     try {
-      const res = await callFunction<{ booking: Created }>("create-booking", {
-        service_ids: selected,
-        staff_id: staffId === "any" ? null : slot.staff_id,
-        starts_at: slot.starts_at,
-        client_name: form.get("name"),
-        client_phone: form.get("phone"),
-        client_email: form.get("email"),
-        notes: form.get("notes"),
+      const writtenNotes = String(form.get("notes") || "").trim();
+      let notes = writtenNotes;
+      if (inspo) {
+        const photoUrl = await uploadInspiration(inspo);
+        notes = [writtenNotes, `Inspiration: ${photoUrl}`].filter(Boolean).join("\n");
+      }
+      const booking = await createBooking({
+        serviceIds: selected,
+        staffId: slot.staff_id,
+        startsAt: slot.starts_at,
+        clientName: String(form.get("name") || ""),
+        clientPhone: String(form.get("phone") || ""),
+        clientEmail: String(form.get("email") || ""),
+        notes,
         consent: form.get("consent") === "on",
-        policy_agreed: form.get("policy") === "on",
-        website: form.get("website"),
+        policyAgreed: form.get("policy") === "on",
       });
-      navigate("/book/confirmed", { state: { booking: res.booking } });
+      sessionStorage.setItem("mielle-last-booking", JSON.stringify(booking));
+      navigate("/book/confirmed", { state: { booking } });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not complete booking");
     } finally {
@@ -110,48 +120,54 @@ export function BookPage() {
       <div>
       <Seo
         title="Book an appointment"
-        description="Book nails, beauty or spa at Mielle L'Amour in Accra. Pay in person."
+        description="Book nails, beauty or spa at Mïelle L’amour in Accra. Pay in person."
         path="/book"
       />
-      <Reveal>
-        <h1 className="font-serif text-5xl">Book with Mielle L'Amour</h1>
-        <div className="gold-line mt-4 max-w-[6.5rem]" aria-hidden />
-        <p className="mt-3 text-ink-muted">
-          Payment is made in person at the salon. No account needed.
-        </p>
-      </Reveal>
+      <div className="book-intro">
+        <Reveal>
+          <h1 className="font-serif text-5xl">Book with Mïelle L’amour</h1>
+          <div className="gold-line mt-4 max-w-[6.5rem]" aria-hidden />
+          <p className="mt-3 text-ink-muted">
+            Payment is made in person at the salon. No account needed.
+          </p>
+        </Reveal>
+
+        <figure className="atmosphere-figure">
+          <img
+            className="is-butterflies"
+            src="/brand/butterflies.jpg"
+            alt="Pink butterflies on a soft pink field"
+          />
+        </figure>
+      </div>
 
       <Reveal delay={60}>
       <section className="mt-8">
         <h2 className="font-serif text-2xl">1. Services</h2>
-        {grouped.map(({ cat, items }) => (
-          <fieldset key={cat.id} className="mt-4">
-            <legend className="text-sm uppercase tracking-widest text-gold-deep">{visibleCopy(cat.name)}</legend>
-            <div className="mt-2 space-y-2">
-              {items.map((s) => (
-                <label key={s.id} className="flex cursor-pointer items-start gap-3 rounded-2xl bg-white p-3 normal-case tracking-normal">
-                  <input
-                    type="checkbox"
-                    className="mt-1 w-auto"
-                    checked={selected.includes(s.id)}
-                    onChange={() =>
-                      setSelected((cur) =>
-                        cur.includes(s.id) ? cur.filter((id) => id !== s.id) : [...cur, s.id],
-                      )
-                    }
-                  />
-                  <span>
-                    <span className="block font-medium">{visibleCopy(s.name)}</span>
-                    <span className="text-sm text-ink-muted">
-                      {money(s.price_ghs, s.price_from)}
-                      {s.requires_deposit ? " · deposit required" : ""}
-                    </span>
-                  </span>
-                </label>
+        <label htmlFor="booking-service" className="mt-3 block text-sm uppercase tracking-widest text-gold-deep">
+          Choose a service
+        </label>
+        <select
+          id="booking-service"
+          className="mt-2"
+          value={selected[0] ?? ""}
+          onChange={(event) => {
+            setSelected(event.target.value ? [event.target.value] : []);
+            clearTimes();
+          }}
+        >
+          <option value="">Select a service</option>
+          {grouped.map(({ cat, items }) => (
+            <optgroup key={cat.id} label={visibleCopy(cat.name)}>
+              {items.map((service) => (
+                <option key={service.id} value={service.id}>
+                  {visibleCopy(service.name)} — {money(service.price_ghs, service.price_from)}
+                  {service.requires_deposit ? " · deposit required" : ""}
+                </option>
               ))}
-            </div>
-          </fieldset>
-        ))}
+            </optgroup>
+          ))}
+        </select>
         {!!chosen.length && (
           <p className="mt-3 text-sm">
             {money(total)}
@@ -163,7 +179,14 @@ export function BookPage() {
       <Reveal delay={100}>
       <section className="mt-8">
         <h2 className="font-serif text-2xl">2. Team member</h2>
-        <select className="mt-3" value={staffId} onChange={(e) => setStaffId(e.target.value)}>
+        <select
+          className="mt-3"
+          value={staffId}
+          onChange={(e) => {
+            setStaffId(e.target.value);
+            clearTimes();
+          }}
+        >
           <option value="any">Any available</option>
           {(staff ?? []).map((s) => (
             <option key={s.id} value={s.id}>
@@ -180,7 +203,15 @@ export function BookPage() {
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <div className="flex-1">
             <label htmlFor="date">Date</label>
-            <input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => {
+                setDate(e.target.value);
+                clearTimes();
+              }}
+            />
           </div>
           <button type="button" className="btn-gold" onClick={loadSlots} disabled={loadingSlots}>
             {loadingSlots ? "Checking…" : "Show times"}
@@ -211,8 +242,8 @@ export function BookPage() {
         <h2 className="font-serif text-2xl">4. Your details</h2>
         <p className="hidden" aria-hidden>
           <label>
-            Website
-            <input name="website" tabIndex={-1} autoComplete="off" />
+            Company fax
+            <input name="company_fax" tabIndex={-1} autoComplete="off" />
           </label>
         </p>
         <div>
@@ -231,6 +262,25 @@ export function BookPage() {
           <label htmlFor="notes">Notes</label>
           <textarea id="notes" name="notes" rows={3} />
         </div>
+        <div className="book-inspo">
+          <label htmlFor="inspo">Upload an inspiration photo</label>
+          <p>Optional. Show the set you want, and the salon will see it with your booking.</p>
+          <input
+            id="inspo"
+            name="inspo"
+            type="file"
+            accept="image/*"
+            onChange={(event: ChangeEvent<HTMLInputElement>) => {
+              const file = event.target.files?.[0] ?? null;
+              setInspo(file);
+              setInspoPreview((current) => {
+                if (current) URL.revokeObjectURL(current);
+                return file ? URL.createObjectURL(file) : "";
+              });
+            }}
+          />
+          {inspoPreview ? <img src={inspoPreview} alt="Your inspiration" /> : null}
+        </div>
         <label className="flex items-start gap-3 normal-case tracking-normal">
           <input type="checkbox" name="policy" className="mt-1 w-auto" required />
           <span>
@@ -243,8 +293,8 @@ export function BookPage() {
         <label className="flex items-start gap-3 normal-case tracking-normal">
           <input type="checkbox" name="consent" className="mt-1 w-auto" required />
           <span>
-            I agree to Mielle L'Amour storing my name, phone and optional email to manage this
-            booking.{" "}
+            I agree to Mïelle L’amour storing my name, phone, optional email and optional
+            inspiration photo to manage this booking.{" "}
             <Link to="/privacy" className="underline">
               Privacy notice
             </Link>

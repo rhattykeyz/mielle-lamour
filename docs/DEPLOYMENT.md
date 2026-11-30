@@ -1,4 +1,4 @@
-# Setup and deployment — Mielle L'Amour
+# Setup and deployment — Mïelle L’amour
 
 ## 1. Create the Supabase project
 
@@ -54,7 +54,7 @@ Use Authentication → Users → the user → Send password recovery. They need 
 
 ```bash
 npx supabase secrets set RESEND_API_KEY=re_xxxxxxxxx
-npx supabase secrets set FROM_EMAIL="Mielle L'Amour <bookings@your-domain.com>"
+npx supabase secrets set FROM_EMAIL="Mïelle L’amour <bookings@your-domain.com>"
 npx supabase secrets set SITE_URL=https://your-domain.com
 npx supabase secrets set CRON_SECRET=long-random-string
 ```
@@ -118,9 +118,11 @@ Create `.env.production` or set CI env:
 
 ```
 VITE_SUPABASE_URL=https://YOUR_REF.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
 VITE_SITE_URL=https://your-domain.com
 ```
+
+Existing deployments can continue using `VITE_SUPABASE_ANON_KEY`; the app accepts either public key variable.
 
 ```bash
 npm run build

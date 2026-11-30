@@ -1,12 +1,12 @@
-# Mielle L'Amour
+# Mïelle L’amour
 
-Website, online booking and admin panel for **Mielle L'Amour**, a nail, beauty and spa salon in Accra, Ghana.
+Website, online booking and admin panel for **Mïelle L’amour**, a nail, beauty and spa salon in Accra, Ghana.
 
 Public site is a React (Vite) static app for Hostinger. Backend is Supabase (Postgres, Auth, Storage, Edge Functions). Payment is in person. Deposits are collected by Mobile Money outside the app.
 
 ## Plan and assumptions
 
-- Business name is **Mielle L'Amour** everywhere.
+- Business name is **Mïelle L’amour** everywhere.
 - Address, hours, phone, WhatsApp, email, Instagram, TikTok and Mobile Money are **placeholders** until edited in Admin → Settings. Empty phone/WhatsApp hides those buttons.
 - Service categories, services, gallery categories, staff, reviews and home/about copy all live in the database. Nothing in the menu is hard-coded.
 - Timezone `Africa/Accra`, currency GHS, language English.

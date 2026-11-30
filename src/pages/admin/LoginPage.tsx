@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import "@/styles/admin-shell.css";
 
 export function LoginPage() {
   const { session, signIn } = useAuth();
@@ -24,10 +25,16 @@ export function LoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen place-items-center bg-cream px-4">
-      <form onSubmit={onSubmit} className="card w-full max-w-md space-y-4 rounded-3xl p-8">
-        <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">Staff</p>
-        <h1 className="font-serif text-4xl">Mielle L'Amour</h1>
+    <div className="admin-login-page grid min-h-screen place-items-center px-4 py-10">
+      <form
+        onSubmit={onSubmit}
+        aria-busy={pending}
+        className="admin-login-card card w-full max-w-md space-y-4 rounded-3xl p-8"
+      >
+        <Link to="/" className="admin-login-home">Back to salon website</Link>
+        <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">Staff portal</p>
+        <h1 className="font-serif text-4xl">Mïelle L’amour</h1>
+        <p className="text-sm text-[#6B3044]">Sign in to manage appointments and salon updates.</p>
         <div>
           <label htmlFor="email">Email</label>
           <input id="email" name="email" type="email" required autoComplete="username" />
@@ -36,7 +43,11 @@ export function LoginPage() {
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" required autoComplete="current-password" />
         </div>
-        {error && <p className="text-sm text-[var(--error)]">{error}</p>}
+        {error && (
+          <p className="text-sm text-[var(--error)]" role="alert">
+            {error}
+          </p>
+        )}
         <button type="submit" className="btn-gold w-full" disabled={pending}>
           {pending ? "Signing in…" : "Sign in"}
         </button>

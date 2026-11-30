@@ -1,4 +1,9 @@
 const TZ = "Africa/Accra";
+const BRAND_NAME_PATTERN = /M[ïi]elle\s+L['’]Amour/gi;
+
+export function brandName(text: string) {
+  return text.replace(BRAND_NAME_PATTERN, "Mïelle L’amour");
+}
 
 export function money(value: number | string, from = false) {
   const n = typeof value === "string" ? Number(value) : value;
@@ -59,7 +64,7 @@ export function realValue(text?: string | null): string {
   const t = (text ?? "").trim();
   if (!t || /^\[.*\]$/.test(t)) return "";
   if (/^\[[^\]]*\]/.test(t) && /\b(?:edit this in admin|placeholder|sample text)\b/i.test(t)) return "";
-  return t;
+  return brandName(t);
 }
 
 export function waLink(number: string) {
@@ -67,14 +72,14 @@ export function waLink(number: string) {
   return `https://wa.me/${n}`;
 }
 
-const OWNER_SLOGAN = "Mielle L'Amour Impeccable Care, Unforgettable Luxury";
+const OWNER_SLOGAN = "Mïelle L’amour Impeccable Care, Unforgettable Luxury";
 
 /** Visitor sentences only. A hyphen between words becomes a space. An em dash pause becomes a colon. The owner slogan keeps a space where the dash was. */
 export function visibleCopy(text: string) {
-  const withoutSloganDash = text
-    .split("Mielle L'Amour — Impeccable Care, Unforgettable Luxury")
+  const withoutSloganDash = brandName(text)
+    .split("Mïelle L’amour — Impeccable Care, Unforgettable Luxury")
     .join(OWNER_SLOGAN)
-    .split("Mielle L'Amour: Impeccable Care, Unforgettable Luxury")
+    .split("Mïelle L’amour: Impeccable Care, Unforgettable Luxury")
     .join(OWNER_SLOGAN);
   if (withoutSloganDash.trim() === OWNER_SLOGAN) return OWNER_SLOGAN;
   return withoutSloganDash

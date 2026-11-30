@@ -73,6 +73,8 @@ export function SettingsPage() {
       <Field label="Email" value={str(data.email)} onChange={(v) => set("email", v)} />
       <Field label="Instagram handle" value={str(data.instagram)} onChange={(v) => set("instagram", v)} />
       <Field label="TikTok handle" value={str(data.tiktok)} onChange={(v) => set("tiktok", v)} />
+      <Field label="Facebook handle or URL" value={str(data.facebook)} onChange={(v) => set("facebook", v)} />
+      <Field label="Snapchat handle or URL" value={str(data.snapchat)} onChange={(v) => set("snapchat", v)} />
       <Field label="Map embed URL" value={str(data.map_embed_url)} onChange={(v) => set("map_embed_url", v)} />
       <div className="grid grid-cols-2 gap-3">
         <Field label="Buffer minutes" type="number" value={str(data.buffer_minutes)} onChange={(v) => set("buffer_minutes", Number(v))} />

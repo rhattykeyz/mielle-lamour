@@ -13,12 +13,12 @@ export function Blossom({ className = "" }: { className?: string }) {
           rx="9"
           ry="16"
           fill="#FFF8EE"
-          stroke="#C9A24B"
+          stroke="#D46B90"
           strokeWidth="0.8"
           transform={`rotate(${deg} 40 40)`}
         />
       ))}
-      <circle cx="40" cy="40" r="6" fill="#C9A24B" />
+      <circle cx="40" cy="40" r="6" fill="#D46B90" />
       <circle cx="40" cy="40" r="2.5" fill="#FFF8EE" />
     </svg>
   );
@@ -27,12 +27,12 @@ export function Blossom({ className = "" }: { className?: string }) {
 export function FloralSprig({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 140 180" className={className} fill="none" aria-hidden>
-      <path d="M70 170 C68 110 60 70 70 16" stroke="#C9A24B" strokeWidth="1" />
-      <path d="M70 130 C40 118 28 96 24 78" stroke="#A8832F" strokeWidth="0.8" />
-      <path d="M70 100 C102 88 116 64 118 42" stroke="#A8832F" strokeWidth="0.8" />
-      <ellipse cx="22" cy="70" rx="14" ry="8" fill="#FFF8EE" stroke="#C9A24B" transform="rotate(-30 22 70)" />
-      <ellipse cx="120" cy="38" rx="14" ry="8" fill="#FFF8EE" stroke="#C9A24B" transform="rotate(24 120 38)" />
-      <ellipse cx="54" cy="48" rx="12" ry="7" fill="#F1B8C8" stroke="#C9A24B" transform="rotate(-18 54 48)" />
+      <path d="M70 170 C68 110 60 70 70 16" stroke="#D46B90" strokeWidth="1" />
+      <path d="M70 130 C40 118 28 96 24 78" stroke="#C45C82" strokeWidth="0.8" />
+      <path d="M70 100 C102 88 116 64 118 42" stroke="#C45C82" strokeWidth="0.8" />
+      <ellipse cx="22" cy="70" rx="14" ry="8" fill="#FFF8EE" stroke="#D46B90" transform="rotate(-30 22 70)" />
+      <ellipse cx="120" cy="38" rx="14" ry="8" fill="#FFF8EE" stroke="#D46B90" transform="rotate(24 120 38)" />
+      <ellipse cx="54" cy="48" rx="12" ry="7" fill="#F1B8C8" stroke="#D46B90" transform="rotate(-18 54 48)" />
       <g transform="translate(46 4) scale(0.42)">
         {[0, 72, 144, 216, 288].map((deg) => (
           <ellipse
@@ -42,12 +42,12 @@ export function FloralSprig({ className = "" }: { className?: string }) {
             rx="9"
             ry="16"
             fill="#FFF8EE"
-            stroke="#C9A24B"
+            stroke="#D46B90"
             strokeWidth="1.4"
             transform={`rotate(${deg} 40 40)`}
           />
         ))}
-        <circle cx="40" cy="40" r="6" fill="#C9A24B" />
+        <circle cx="40" cy="40" r="6" fill="#D46B90" />
       </g>
     </svg>
   );
@@ -97,7 +97,7 @@ export function FloralCorner({ className = "" }: { className?: string }) {
     >
       <path
         d="M8 112c28-8 48-32 52-60M20 100c18 4 36-12 40-30"
-        stroke="#C9A24B"
+        stroke="#D46B90"
         strokeWidth="1"
       />
       <path
@@ -106,8 +106,8 @@ export function FloralCorner({ className = "" }: { className?: string }) {
         strokeWidth="1.2"
         fill="rgba(248,215,224,0.35)"
       />
-      <circle cx="72" cy="22" r="3" fill="#C9A24B" />
-      <path d="M40 70c10-18 28-22 42-14" stroke="#C9A24B" strokeWidth="0.8" />
+      <circle cx="72" cy="22" r="3" fill="#D46B90" />
+      <path d="M40 70c10-18 28-22 42-14" stroke="#D46B90" strokeWidth="0.8" />
     </svg>
   );
 }
@@ -118,18 +118,18 @@ export function RibbonBow({ className = "" }: { className?: string }) {
       <path
         d="M44 24c-2-12-16-20-28-16C6 12 8 26 20 28c8 1 18-1 24-4z"
         fill="#F6C3CC"
-        stroke="#C9A24B"
+        stroke="#D46B90"
         strokeWidth="1.2"
       />
       <path
         d="M44 24c2-12 16-20 28-16 10 4 8 18-4 20-8 1-18-1-24-4z"
         fill="#F4ABB4"
-        stroke="#C9A24B"
+        stroke="#D46B90"
         strokeWidth="1.2"
       />
-      <path d="M44 26c-1 8-6 16-14 24" stroke="#C9A24B" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M44 26c1 8 6 16 14 24" stroke="#C9A24B" strokeWidth="1.3" strokeLinecap="round" />
-      <circle cx="44" cy="25" r="4" fill="#C9A24B" />
+      <path d="M44 26c-1 8-6 16-14 24" stroke="#D46B90" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M44 26c1 8 6 16 14 24" stroke="#D46B90" strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="44" cy="25" r="4" fill="#D46B90" />
       <circle cx="44" cy="25" r="1.6" fill="#FFF8EE" />
     </svg>
   );
@@ -163,8 +163,8 @@ export function HeroBloom({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 400" className={className} aria-hidden>
       <circle cx="200" cy="200" r="180" fill="#FFF8EE" />
-      <circle cx="200" cy="200" r="150" fill="none" stroke="#C9A24B" strokeWidth="1" />
-      <circle cx="200" cy="200" r="128" fill="none" stroke="#C9A24B" strokeWidth="0.6" />
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#D46B90" strokeWidth="1" />
+      <circle cx="200" cy="200" r="128" fill="none" stroke="#D46B90" strokeWidth="0.6" />
       {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
         <ellipse
           key={deg}
@@ -173,12 +173,12 @@ export function HeroBloom({ className = "" }: { className?: string }) {
           rx="28"
           ry="52"
           fill="rgba(255,248,238,0.55)"
-          stroke="#C9A24B"
+          stroke="#D46B90"
           strokeWidth="0.8"
           transform={`rotate(${deg} 200 200)`}
         />
       ))}
-      <circle cx="200" cy="200" r="28" fill="#C9A24B" />
+      <circle cx="200" cy="200" r="28" fill="#D46B90" />
       <circle cx="200" cy="200" r="12" fill="#FFF8EE" />
     </svg>
   );

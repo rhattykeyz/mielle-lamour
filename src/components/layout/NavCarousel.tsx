@@ -8,7 +8,7 @@ const slides = [
   { src: "/flowers/cascade.jpg" },
 ];
 
-const ALT = "Mielle L'Amour nail art";
+const ALT = "Mïelle L’amour nail art";
 
 function usePrefersReducedMotion() {
   const [reduce, setReduce] = useState(
@@ -88,7 +88,7 @@ export function NavCarousel() {
     <section
       className={`nav-carousel${paused ? " is-paused" : ""}`}
       aria-roledescription="carousel"
-      aria-label="Mielle L'Amour nail art"
+      aria-label="Mïelle L’amour nail art"
     >
       {reduce ? (
         <div className="nav-carousel-window nav-carousel-window-still">

@@ -1,0 +1,537 @@
+/* Studio rhythm. Loaded last so these rules win over typography.css and footer.css.
+   Layout only: full-bleed hero, a small text pad, wide quiet sections, fewer boxes.
+   Colours, type families, prices, and copy stay Mïelle. */
+
+/* Quiet chrome. The petal and butterfly photographs stay; the veil is lighter so they read. */
+html body .public-site .anim-bg-veil {
+  background: linear-gradient(180deg, rgba(255, 240, 244, 0.12), rgba(255, 240, 244, 0.22)) !important;
+  animation: none !important;
+}
+
+html body .public-site :is(
+  .anim-petal,
+  .butterfly-layer,
+  .sparkle-field,
+  .section-indicator,
+  .cursor-glow,
+  .pointer-ripple-layer,
+  .scroll-progress,
+  .page-loader,
+  .gold-line,
+  .abt-rule,
+  .gal-rule,
+  .abt-badge
+) {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body .public-site main section,
+  html body .public-site .home-page .home-hero .hero-stage {
+    animation: none !important;
+  }
+
+  html body .public-site :is(.btn-gold, .btn-ghost, .events-cta, .svc-book, .abt-btn-gold, .abt-btn-ghost) {
+    translate: none !important;
+  }
+
+  html body .public-site :is(.svc-card, .gal-tile, .card).is-tilting,
+  html body .public-site .events-photo.is-tilting img,
+  html body .public-site .chanel-logo:hover .brand-mark,
+  html body .public-site :is(.home-frame, .home-about-perfume, .atmosphere-figure):hover img {
+    transform: none !important;
+  }
+
+  html body .public-site .reveal {
+    transform: translateY(0.55rem);
+    transition-duration: 1.35s;
+  }
+}
+
+/* Full-bleed hero. The pad is only wide enough for the line, and the film stays visible. */
+html body .public-site .home-page .home-hero {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: min(92svh, 44rem) !important;
+  margin: 0 !important;
+  padding: clamp(5rem, 12vh, 7rem) 1.25rem 4.75rem !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #2a1520 !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage::after {
+  background: linear-gradient(
+    180deg,
+    rgba(42, 18, 28, 0.05) 0%,
+    rgba(42, 18, 28, 0.02) 46%,
+    rgba(42, 18, 28, 0.36) 100%
+  ) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(42, 18, 28, 0.05) 0%,
+    rgba(42, 18, 28, 0.02) 46%,
+    rgba(42, 18, 28, 0.36) 100%
+  ) !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 40rem) !important;
+  max-width: 40rem !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 16px 20px !important;
+  gap: 0.7rem !important;
+  text-align: center !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
+  backdrop-filter: blur(8px) saturate(120%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html[data-theme="dark"] body .public-site .home-page .home-hero .hero-stage-copy {
+  background: rgba(20, 10, 14, 0.28) !important;
+  background-color: rgba(20, 10, 14, 0.28) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage-copy :is(
+  .hero-kicker,
+  .home-hero-title,
+  .hero-subtitle,
+  .hero-typewriter,
+  .hero-typewriter-sizer,
+  .hero-typewriter-live,
+  .hero-typewriter-live span
+) {
+  color: #fff !important;
+  text-align: center !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage-copy :is(
+  .home-hero-title,
+  .home-hero-title .hero-typewriter,
+  .home-hero-title .hero-typewriter-sizer,
+  .home-hero-title .hero-typewriter-live
+) {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  max-height: none !important;
+  white-space: normal !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(2.15rem, 3.5vw, 3.15rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.01em !important;
+  text-shadow: 0 2px 18px rgba(42, 16, 24, 0.45) !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage-copy .hero-kicker,
+html body .public-site .home-page .home-hero .hero-stage-copy .hero-subtitle {
+  margin: 0 !important;
+  text-shadow: 0 2px 16px rgba(42, 16, 24, 0.4) !important;
+}
+
+html body .public-site .home-page .home-hero .home-hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0.15rem 0 0 !important;
+  gap: 0.75rem !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage-copy :is(.btn-gold, .btn-ghost) {
+  width: auto !important;
+}
+
+html body .public-site .home-page .home-hero .hero-stage-copy .btn-ghost,
+html body .public-site .home-page .home-hero .hero-stage-copy .btn-ghost:hover {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .home-page .hero-scroll-cue {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 1.15rem !important;
+  justify-content: center !important;
+  color: #fff !important;
+}
+
+html body .public-site .home-page .hero-scroll-cue span {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+@media (max-width: 640px) {
+  html body .public-site .home-page .home-hero .hero-stage-copy {
+    padding: 14px 16px !important;
+  }
+}
+
+/* Home: a quiet name row, then photography and a short line of type. */
+html body .public-site .home-page > section:not(.home-hero) {
+  padding-top: 5.25rem !important;
+  padding-bottom: 5.25rem !important;
+}
+
+html body .public-site .home-page .home-houses {
+  max-width: none !important;
+  padding: 2.6rem clamp(1.25rem, 5vw, 3rem) 0.25rem !important;
+}
+
+html body .public-site .home-page :is(.max-w-6xl, .max-w-5xl) {
+  max-width: 76rem !important;
+}
+
+html body .public-site .home-page .home-houses-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem 2.75rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+html body .public-site .home-page .home-house {
+  display: block;
+  width: min(100%, 16rem);
+  text-align: center;
+  text-decoration: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .home-page .home-house-name {
+  margin: 0 !important;
+  font-family: "Montserrat", "Segoe UI", sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.22em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+  color: #4A1F2E !important;
+}
+
+html body .public-site .home-page .home-house p {
+  margin: 0.45rem 0 0 !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+}
+
+html[data-theme="dark"] body .public-site .home-page .home-house-name,
+html[data-theme="dark"] body .public-site .home-page .home-house p {
+  color: #f7eef2 !important;
+}
+
+html body .public-site .home-page .home-script,
+html body .public-site .home-page .home-about-kicker {
+  display: block !important;
+  margin: 0 0 0.7rem !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+}
+
+html body .public-site .home-page :is(.band-blush, .band-field) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+
+html body .public-site .home-page :is(.home-about-copy, .home-hours-copy, .faq-shell, .invite) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .home-page :is(.home-about-copy, .home-hours-copy) {
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+html body .public-site .home-page :is(.home-about-copy, .home-hours-copy) :is(h2, h3) {
+  text-align: left !important;
+}
+
+html body .public-site .home-page :is(.home-frame, .home-about-perfume) {
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .home-page .home-about-grid {
+  align-items: center !important;
+  gap: clamp(2rem, 4vw, 4.5rem) !important;
+}
+
+html body .public-site .home-page .home-testimonials article.card,
+html body .public-site .home-page .faq-item {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html body .public-site .home-page .faq-item {
+  border-bottom: 1px solid #E8CFC4 !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+html body .public-site .home-page .faq-shell {
+  padding: 0 !important;
+}
+
+html:not([data-theme="dark"]) body .public-site .home-page .home-featured-card {
+  background: #fff !important;
+  background-image: none !important;
+  border: 1px solid #E8CFC4 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html body .public-site .home-page .card:hover,
+html body .public-site .home-page .home-featured-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Shared page rhythm: wide margin, small label, one large serif, then the pictures. */
+html body .public-site :is(.services-page, .gallery-page, .about-page) {
+  padding-right: clamp(1.25rem, 4vw, 3rem) !important;
+  padding-left: clamp(1.25rem, 4vw, 3rem) !important;
+  padding-bottom: 5.5rem !important;
+}
+
+html body .public-site :is(.contact-page, .discounts-page, .event-page, .luxury-page) {
+  max-width: 76rem !important;
+  padding-top: 5.25rem !important;
+  padding-bottom: 5.5rem !important;
+}
+
+html body .public-site :is(
+  .services-page header.svc-hero .svc-title,
+  .gallery-page .gal-hero .gal-title,
+  .about-page .abt-hero .abt-title,
+  .contact-page h1,
+  .discounts-page h1,
+  .event-page h1,
+  .luxury-page h1
+) {
+  font-size: clamp(2.75rem, 5vw, 4.35rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.02 !important;
+}
+
+html body .public-site .services-page header.svc-hero {
+  max-width: 40rem !important;
+  margin: 0 0 1.5rem !important;
+  padding: clamp(4.5rem, 8vw, 6rem) 0 0 !important;
+  text-align: left !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  min-height: 0 !important;
+}
+
+html[data-theme="dark"] body .public-site .services-page header.svc-hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+html body .public-site .services-page .svc-tagline,
+html body .public-site .services-page .svc-sub {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  font-family: "Montserrat", "Segoe UI", sans-serif !important;
+  font-style: normal !important;
+  font-size: 1.05rem !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+}
+
+html body .public-site .services-page .svc-section {
+  padding-top: 3.25rem !important;
+}
+
+html body .public-site .services-page .svc-section-head {
+  display: block !important;
+}
+
+html body .public-site .services-page .svc-accent {
+  display: block !important;
+  width: 100% !important;
+  height: min(28rem, 52vw) !important;
+  margin: 0 0 1.35rem !important;
+  object-fit: cover !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) body .public-site .services-page .svc-card {
+  background: #fff !important;
+  border: 1px solid #E8CFC4 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .services-page .svc-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .gallery-page .gal-intro {
+  align-items: end !important;
+  padding-top: clamp(4.5rem, 8vw, 6rem) !important;
+  margin-bottom: 2.5rem !important;
+}
+
+html body .public-site .gallery-page .gal-hero {
+  padding: 0 !important;
+  text-align: left !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+html body .public-site .gallery-page .gal-tile,
+html body .public-site .about-page .abt-strip-item,
+html body .public-site .about-page .abt-portrait,
+html body .public-site .about-page .abt-story-photo,
+html body .public-site .luxury-page .luxury-feature,
+html body .public-site .contact-page .contact-visit img,
+html body .public-site .discounts-page .discount-atmosphere img,
+html body .public-site .atmosphere-figure {
+  border: 0 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  filter: none !important;
+}
+
+html body .public-site .gallery-page .gal-tile img,
+html body .public-site .about-page .abt-strip-item img,
+html body .public-site .atmosphere-figure img,
+html body .public-site .discounts-page .discount-atmosphere img {
+  filter: none !important;
+}
+
+html body .public-site .atmosphere-figure {
+  width: min(100%, 24rem) !important;
+}
+
+html body .public-site .about-page .abt-hero {
+  align-items: end !important;
+  padding-top: clamp(4.5rem, 8vw, 6.5rem) !important;
+}
+
+html body .public-site .about-page .abt-hero-copy,
+html body .public-site .about-page .abt-story,
+html body .public-site .about-page .abt-standard,
+html body .public-site .luxury-page .luxury-shell,
+html body .public-site .luxury-page .card,
+html body .public-site .contact-page .contact-visit,
+html body .public-site .discounts-page .discount-atmosphere {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .about-page .abt-story,
+html body .public-site .luxury-page .luxury-shell {
+  padding: 0 !important;
+}
+
+html body .public-site .about-page .abt-standard {
+  padding: 0 !important;
+}
+
+html body .public-site .about-page .abt-standard:hover,
+html body .public-site .about-page .abt-strip-item:nth-child(even) {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+html body .public-site .about-page .abt-strip {
+  gap: 0.45rem !important;
+}
+
+html body .public-site .discounts-page {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html body .public-site .discounts-page header,
+html body .public-site .contact-page header,
+html body .public-site .event-page header,
+html body .public-site .luxury-page .luxury-intro {
+  max-width: 40rem !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+
+html:not([data-theme="dark"]) body .public-site .discounts-page li {
+  background: #fff !important;
+  border: 1px solid #E8CFC4 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html body .public-site :is(.contact-page, .event-page) form {
+  border-color: #E8CFC4 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) body .public-site :is(.contact-page, .event-page) form {
+  background: #fff !important;
+  background-image: none !important;
+}

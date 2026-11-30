@@ -48,7 +48,7 @@ export class EmailProvider implements NotificationProvider {
       body: JSON.stringify({
         from: this.from,
         to: [message.to],
-        subject: message.subject ?? "Mielle L'Amour",
+        subject: message.subject ?? "Mïelle L’amour",
         html: message.html ?? `<p>${message.text}</p>`,
         text: message.text,
       }),
@@ -78,7 +78,7 @@ export class WhatsAppProvider implements NotificationProvider {
 
 export function getProvider(channel: Channel): NotificationProvider {
   const from =
-    Deno.env.get("FROM_EMAIL") ?? "Mielle L'Amour <booking@example.com>";
+    Deno.env.get("FROM_EMAIL") ?? "Mïelle L’amour <booking@example.com>";
   if (channel === "email") {
     return new EmailProvider(Deno.env.get("RESEND_API_KEY") ?? "", from);
   }
@@ -88,11 +88,11 @@ export function getProvider(channel: Channel): NotificationProvider {
 
 export function brandedEmail(title: string, bodyHtml: string, footer = "") {
   return `<!doctype html>
-<html><body style="margin:0;background:#FFF8EE;font-family:Georgia,serif;color:#3A2B2E;">
+<html><body style="margin:0;background:#FFF8EE;font-family:'Inter',sans-serif;color:#3A2B2E;">
   <div style="max-width:560px;margin:24px auto;padding:32px;background:#fff;border:1px solid #C9A24B;">
-    <p style="text-align:center;letter-spacing:.3em;font-size:12px;color:#C9A24B;">MIELLE L'AMOUR</p>
-    <h1 style="text-align:center;font-weight:500;">${title}</h1>
-    <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;">${bodyHtml}</div>
+    <p style="text-align:center;letter-spacing:.3em;font-size:12px;color:#C9A24B;">Mïelle L’amour</p>
+    <h1 style="font-family:'Playfair Display',serif;text-align:center;font-weight:700;">${title}</h1>
+    <div style="font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;">${bodyHtml}</div>
     <p style="margin-top:32px;font-size:12px;color:#6B565A;">${footer}</p>
   </div>
 </body></html>`;

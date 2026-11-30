@@ -29,13 +29,22 @@ export function DashboardPage() {
         (b) => b.starts_at >= today.toISOString() && b.starts_at < tomorrow.toISOString(),
       );
       const pending = (upcoming ?? []).filter((b) => b.status === "pending_deposit");
-      return { upcoming: upcoming ?? [], todayList, pending };
+      let messages: { id: string; name: string; phone: string | null; message: string; created_at: string }[] = [];
+      if (profile?.role === "owner") {
+        const { data: rows } = await supabase
+          .from("contact_messages")
+          .select("id, name, phone, message, created_at")
+          .order("created_at", { ascending: false })
+          .limit(8);
+        messages = rows ?? [];
+      }
+      return { upcoming: upcoming ?? [], todayList, pending, messages };
     },
   });
 
   return (
     <div>
-      <h1 className="font-serif text-4xl">Today at Mielle L'Amour</h1>
+      <h1 className="font-serif text-4xl">Today at Mïelle L’amour</h1>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         <Stat label="Today" value={data?.todayList.length ?? 0} />
         <Stat label="Next 7 days" value={data?.upcoming.length ?? 0} />
@@ -60,6 +69,23 @@ export function DashboardPage() {
       <Link to="/admin/calendar" className="btn-gold mt-6">
         Open calendar
       </Link>
+      {profile?.role === "owner" && (
+        <>
+          <h2 className="mt-10 font-serif text-2xl">Event and contact messages</h2>
+          <ul className="mt-4 divide-y divide-gold/20 card rounded-3xl">
+            {(data?.messages ?? []).map((message) => (
+              <li key={message.id} className="p-4 text-sm">
+                <p>
+                  {message.name}
+                  {message.phone ? ` · ${message.phone}` : ""} · {formatDateTime(message.created_at)}
+                </p>
+                <p className="mt-1 whitespace-pre-wrap text-ink-muted">{message.message}</p>
+              </li>
+            ))}
+            {!data?.messages.length && <li className="p-4 text-ink-muted">No messages yet.</li>}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

@@ -125,9 +125,9 @@ function letter(
     "Please cancel or reschedule at least 24 hours before your appointment.";
   if (kind === "reminder") {
     return {
-      subject: `Reminder: Mielle L'Amour — ${ctx.reference}`,
+      subject: `Reminder: Mïelle L’amour — ${ctx.reference}`,
       title: "See you tomorrow",
-      html: `<p>Dear ${ctx.name},</p><p>This is a reminder of your appointment at <strong>Mielle L'Amour</strong>.</p>
+      html: `<p>Dear ${ctx.name},</p><p>This is a reminder of your appointment at <strong>Mïelle L’amour</strong>.</p>
         <p>${ctx.services}<br/>${ctx.when}<br/>with ${ctx.staff}<br/>Ref: ${ctx.reference}</p>
         <p><a href="${ctx.manageUrl}">Cancel or reschedule</a></p><p>${policy}</p>`,
       text: `Reminder for ${ctx.reference} on ${ctx.when}. Manage: ${ctx.manageUrl}`,
@@ -135,7 +135,7 @@ function letter(
   }
   if (kind === "cancelled") {
     return {
-      subject: `Cancelled: ${ctx.reference} | Mielle L'Amour`,
+      subject: `Cancelled: ${ctx.reference} | Mïelle L’amour`,
       title: "Booking cancelled",
       html: `<p>Dear ${ctx.name},</p><p>Your booking ${ctx.reference} has been cancelled. We hope to see you another time.</p>`,
       text: `Booking ${ctx.reference} cancelled.`,
@@ -143,7 +143,7 @@ function letter(
   }
   if (kind === "rescheduled") {
     return {
-      subject: `Rescheduled: ${ctx.reference} | Mielle L'Amour`,
+      subject: `Rescheduled: ${ctx.reference} | Mïelle L’amour`,
       title: "Your new time",
       html: `<p>Dear ${ctx.name},</p><p>Your booking ${ctx.reference} is now ${ctx.when} with ${ctx.staff}.</p>
         <p><a href="${ctx.manageUrl}">Manage booking</a></p>`,
@@ -152,7 +152,7 @@ function letter(
   }
   if (kind === "deposit_expired") {
     return {
-      subject: `Hold released: ${ctx.reference} | Mielle L'Amour`,
+      subject: `Hold released: ${ctx.reference} | Mïelle L’amour`,
       title: "Deposit hold ended",
       html: `<p>Dear ${ctx.name},</p><p>We did not receive a deposit for ${ctx.reference} in time, so the slot has been released. You are welcome to book again.</p>`,
       text: `Deposit hold for ${ctx.reference} expired.`,
@@ -160,7 +160,7 @@ function letter(
   }
   if (kind === "deposit_received") {
     return {
-      subject: `Deposit received: ${ctx.reference} | Mielle L'Amour`,
+      subject: `Deposit received: ${ctx.reference} | Mïelle L’amour`,
       title: "You are confirmed",
       html: `<p>Dear ${ctx.name},</p><p>Thank you — your deposit for ${ctx.reference} is marked as received. We will see you ${ctx.when}.</p>
         <p><a href="${ctx.manageUrl}">Manage booking</a></p>`,
@@ -172,9 +172,9 @@ function letter(
     ? `<p>This booking is <strong>pending deposit</strong> of GHS ${ctx.deposit}. Please send Mobile Money using your reference <strong>${ctx.reference}</strong> before ${ctx.holdUntil}. Details are on your confirmation page. Pay the remaining balance in person at the salon.</p>`
     : `<p>Please pay in person at the salon. There is no online payment for this booking.</p>`;
   return {
-    subject: `Booking ${ctx.reference} | Mielle L'Amour`,
+    subject: `Booking ${ctx.reference} | Mïelle L’amour`,
     title: "You are booked",
-    html: `<p>Dear ${ctx.name},</p><p>Thank you for booking with <strong>Mielle L'Amour</strong>.</p>
+    html: `<p>Dear ${ctx.name},</p><p>Thank you for booking with <strong>Mïelle L’amour</strong>.</p>
       <p>${ctx.services}<br/>${ctx.when}<br/>with ${ctx.staff}<br/>Ref: ${ctx.reference}</p>
       ${depositBlock}
       <p><a href="${ctx.manageUrl}">Cancel or reschedule</a></p><p>${policy}</p>`,

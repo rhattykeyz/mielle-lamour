@@ -4,7 +4,7 @@ The site can be demonstrated with placeholders. Do **not** send clients to it un
 
 ## Must decide / supply
 
-1. **Business name** — confirmed as Mielle L'Amour. Change only if the registered name differs.
+1. **Business name** — confirmed as Mïelle L’amour. Change only if the registered name differs.
 2. **Logo files** — circular badge, gold on baby pink, transparent PNG and/or SVG, plus a square version for social/favicon if you want it sharper than the ML monogram.
 3. **Phone and WhatsApp** — personal number vs new business number. Until this is set, those buttons stay hidden on purpose.
 4. **Email** — a mailbox you check (ideally on the real domain, e.g. `bookings@…`) and a Resend-verified sending domain.

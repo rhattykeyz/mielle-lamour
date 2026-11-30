@@ -1,5 +1,8 @@
+import { Suspense } from "react";
 import { NavLink, Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { PageLoading } from "@/components/layout/PageLoading";
+import "@/styles/admin-shell.css";
 
 const ownerLinks = [
   { to: "/admin", label: "Dashboard", end: true },
@@ -24,12 +27,18 @@ const staffLinks = [
 export function AdminLayout() {
   const { session, profile, loading, signOut } = useAuth();
 
-  if (loading) return <p className="p-8">Loading…</p>;
+  if (loading) return <PageLoading />;
   if (!session) return <Navigate to="/admin/login" replace />;
   if (!profile) {
     return (
-      <div className="p-8">
-        <p>This login is not linked to a staff profile yet. Ask the owner to add you.</p>
+      <div className="admin-login-page grid min-h-screen place-items-center px-4 py-10">
+        <div className="admin-login-card w-full max-w-lg rounded-3xl p-8">
+          <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">Staff portal</p>
+          <h1 className="mt-3 font-serif text-3xl">Profile setup needed</h1>
+          <p className="mt-3 text-sm text-[#6B3044]">
+            This login is not linked to a staff profile yet. Ask the owner to add you.
+          </p>
+        </div>
       </div>
     );
   }
@@ -37,30 +46,32 @@ export function AdminLayout() {
   const links = profile.role === "owner" ? ownerLinks : staffLinks;
 
   return (
-    <div className="min-h-screen bg-cream md:grid md:grid-cols-[220px_1fr]">
-      <aside className="border-b border-gold/30 bg-pink/40 p-4 md:border-b-0 md:border-r">
-        <p className="font-serif text-xl">Mielle L'Amour</p>
-        <p className="text-xs uppercase tracking-widest text-gold-deep">{profile.role}</p>
-        <nav className="mt-6 flex flex-col gap-2 text-sm">
+    <div className="admin-shell">
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          <NavLink to="/" className="admin-brand-home">Mïelle L’amour</NavLink>
+          <p className="admin-role">{profile.role}</p>
+        </div>
+        <nav className="admin-nav" aria-label="Admin navigation">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               end={l.end}
-              className={({ isActive }) =>
-                `rounded-full px-3 py-2 ${isActive ? "bg-gold" : "hover:bg-white"}`
-              }
+              className={({ isActive }) => `admin-nav-link${isActive ? " is-active" : ""}`}
             >
               {l.label}
             </NavLink>
           ))}
         </nav>
-        <button type="button" className="btn-ghost mt-8 !px-3 !py-2 text-sm" onClick={() => signOut()}>
+        <button type="button" className="admin-logout btn-ghost" onClick={() => signOut()}>
           Log out
         </button>
       </aside>
-      <div className="p-4 md:p-8">
-        <Outlet />
+      <div className="admin-content">
+        <Suspense fallback={<PageLoading />}>
+          <Outlet />
+        </Suspense>
       </div>
     </div>
   );

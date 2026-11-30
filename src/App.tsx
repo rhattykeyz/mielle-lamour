@@ -1,31 +1,47 @@
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import { Route, Routes } from "react-router-dom";
-import { PublicLayout } from "@/components/layout/PublicLayout";
-import { HomePage } from "@/pages/HomePage";
-import { ServicesPage } from "@/pages/ServicesPage";
-import { GalleryPage } from "@/pages/GalleryPage";
-import { AboutPage } from "@/pages/AboutPage";
-import { DiscountsPage } from "@/pages/DiscountsPage";
-import { LuxuryPage } from "@/pages/LuxuryPage";
-import { BookPage } from "@/pages/BookPage";
-import { ConfirmedPage } from "@/pages/ConfirmedPage";
-import { ContactPage } from "@/pages/ContactPage";
-import { PrivacyPage } from "@/pages/PrivacyPage";
-import { CancellationPage } from "@/pages/CancellationPage";
-import { ManageBookingPage } from "@/pages/ManageBookingPage";
-import { AdminLayout } from "@/pages/admin/AdminLayout";
-import { LoginPage } from "@/pages/admin/LoginPage";
-import { DashboardPage } from "@/pages/admin/DashboardPage";
-import { CalendarPage } from "@/pages/admin/CalendarPage";
-import { NewBookingPage } from "@/pages/admin/NewBookingPage";
-import { AdminServicesPage } from "@/pages/admin/ServicesPage";
-import { AdminStaffPage } from "@/pages/admin/StaffPage";
-import { AdminClientsPage } from "@/pages/admin/ClientsPage";
-import { GalleryAdminPage } from "@/pages/admin/GalleryAdminPage";
-import { ContentPage } from "@/pages/admin/ContentPage";
-import { SettingsPage } from "@/pages/admin/SettingsPage";
-import { ExportPage } from "@/pages/admin/ExportPage";
-import { ActivityPage } from "@/pages/admin/ActivityPage";
 import { RequireAccess } from "@/components/admin/RequireAccess";
+import { PublicLayout } from "@/components/layout/PublicLayout";
+import { PageLoading } from "@/components/layout/PageLoading";
+import { HomePage } from "@/pages/HomePage";
+
+// Home stays eager so the first screen does not wait on another round trip.
+// Every other page, including admin and the Excel export, loads when opened.
+function load(
+  factory: () => Promise<Record<string, ComponentType<any>>>,
+  name: string,
+): LazyExoticComponent<ComponentType<any>> {
+  return lazy(async () => {
+    const mod = await factory();
+    return { default: mod[name] };
+  });
+}
+
+const ServicesPage = load(() => import("@/pages/ServicesPage"), "ServicesPage");
+const GalleryPage = load(() => import("@/pages/GalleryPage"), "GalleryPage");
+const AboutPage = load(() => import("@/pages/AboutPage"), "AboutPage");
+const DiscountsPage = load(() => import("@/pages/DiscountsPage"), "DiscountsPage");
+const LuxuryPage = load(() => import("@/pages/LuxuryPage"), "LuxuryPage");
+const EventInquiryPage = load(() => import("@/pages/EventInquiryPage"), "EventInquiryPage");
+const BookPage = load(() => import("@/pages/BookPage"), "BookPage");
+const ConfirmedPage = load(() => import("@/pages/ConfirmedPage"), "ConfirmedPage");
+const ContactPage = load(() => import("@/pages/ContactPage"), "ContactPage");
+const PrivacyPage = load(() => import("@/pages/PrivacyPage"), "PrivacyPage");
+const CancellationPage = load(() => import("@/pages/CancellationPage"), "CancellationPage");
+const ManageBookingPage = load(() => import("@/pages/ManageBookingPage"), "ManageBookingPage");
+const AdminLayout = load(() => import("@/pages/admin/AdminLayout"), "AdminLayout");
+const LoginPage = load(() => import("@/pages/admin/LoginPage"), "LoginPage");
+const DashboardPage = load(() => import("@/pages/admin/DashboardPage"), "DashboardPage");
+const CalendarPage = load(() => import("@/pages/admin/CalendarPage"), "CalendarPage");
+const NewBookingPage = load(() => import("@/pages/admin/NewBookingPage"), "NewBookingPage");
+const AdminServicesPage = load(() => import("@/pages/admin/ServicesPage"), "AdminServicesPage");
+const AdminStaffPage = load(() => import("@/pages/admin/StaffPage"), "AdminStaffPage");
+const AdminClientsPage = load(() => import("@/pages/admin/ClientsPage"), "AdminClientsPage");
+const GalleryAdminPage = load(() => import("@/pages/admin/GalleryAdminPage"), "GalleryAdminPage");
+const ContentPage = load(() => import("@/pages/admin/ContentPage"), "ContentPage");
+const SettingsPage = load(() => import("@/pages/admin/SettingsPage"), "SettingsPage");
+const ExportPage = load(() => import("@/pages/admin/ExportPage"), "ExportPage");
+const ActivityPage = load(() => import("@/pages/admin/ActivityPage"), "ActivityPage");
 
 export default function App() {
   return (
@@ -37,6 +53,7 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/discounts" element={<DiscountsPage />} />
         <Route path="/luxury" element={<LuxuryPage />} />
+        <Route path="/events" element={<EventInquiryPage />} />
         <Route path="/book" element={<BookPage />} />
         <Route path="/book/confirmed" element={<ConfirmedPage />} />
         <Route path="/contact" element={<ContactPage />} />
@@ -44,8 +61,22 @@ export default function App() {
         <Route path="/cancellation" element={<CancellationPage />} />
         <Route path="/manage/:token" element={<ManageBookingPage />} />
       </Route>
-      <Route path="/admin/login" element={<LoginPage />} />
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route
+        path="/admin/login"
+        element={
+          <Suspense fallback={<PageLoading />}>
+            <LoginPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <Suspense fallback={<PageLoading />}>
+            <AdminLayout />
+          </Suspense>
+        }
+      >
         <Route index element={<DashboardPage />} />
         <Route path="calendar" element={<RequireAccess permission="calendar"><CalendarPage /></RequireAccess>} />
         <Route path="bookings/new" element={<RequireAccess permission="bookings"><NewBookingPage /></RequireAccess>} />

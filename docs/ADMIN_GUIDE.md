@@ -1,4 +1,4 @@
-# Mielle L'Amour — how to use the admin panel
+# Mïelle L’amour — how to use the admin panel
 
 This is for the salon owner. You do not need to change any code. Use a laptop or a phone.
 

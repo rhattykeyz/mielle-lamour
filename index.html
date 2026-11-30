@@ -6,24 +6,35 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F8D7E0" />
-    <title>Mielle L'Amour | Nail, Beauty & Spa in Accra</title>
+    <script>
+      (function () {
+        try {
+          var choice = localStorage.getItem("mielle-theme-choice");
+          var dark =
+            choice === "dark" ||
+            (choice !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+    <title>Mïelle L’amour | Nail, Beauty & Spa in Accra</title>
     <meta
       name="description"
-      content="Mielle L'Amour is a nail, beauty and spa salon in Accra, Ghana. Book manicures, pedicures, facials, massages and bridal packages online."
+      content="Mïelle L’amour is a nail, beauty and spa salon in Accra, Ghana. Book manicures, pedicures, facials, massages and bridal packages online."
     />
-    <link rel="canonical" href="https://example.com/" />
+    <link rel="canonical" href="https://mielle-lamour-accra.netlify.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mielle L'Amour" />
-    <meta property="og:title" content="Mielle L'Amour | Nail, Beauty & Spa in Accra" />
+    <meta property="og:site_name" content="Mïelle L’amour" />
+    <meta property="og:title" content="Mïelle L’amour | Nail, Beauty & Spa in Accra" />
     <meta
       property="og:description"
-      content="Mïelle L’amour Impeccable Care, Unforgettable Luxury. Book your visit online."
+      content="Mïelle L’amour — Impeccable Care, Unforgettable Luxury. Book your visit online."
     />
     <meta property="og:image" content="/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Outfit:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>

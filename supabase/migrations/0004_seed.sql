@@ -4,7 +4,7 @@
 
 insert into public.business_settings (id, data)
 values (1, jsonb_build_object(
-  'business_name', 'Mielle L''Amour',
+  'business_name', 'Mïelle L’amour',
   'tagline', 'Nail · Beauty · Spa',
   'address', '[ADDRESS, AREA, ACCRA]',
   'area', '[AREA]',
@@ -35,7 +35,7 @@ values (1, jsonb_build_object(
   'reminder_hours', 24,
   'deposit_hold_hours', 24,
   'cancellation_policy', 'Please cancel or reschedule at least 24 hours before your appointment. [POLICY WORDING — edit in Admin]',
-  'privacy_notice', 'Mielle L''Amour collects your name, phone number and optional email so we can confirm and remind you of your appointment. We do not sell your information. [LEGAL REVIEW RECOMMENDED — Ghana Data Protection Act, 2012]',
+  'privacy_notice', 'Mïelle L’amour collects your name, phone number and optional email so we can confirm and remind you of your appointment. We do not sell your information. [LEGAL REVIEW RECOMMENDED — Ghana Data Protection Act, 2012]',
   'mobile_money', jsonb_build_object(
     'network', '[MoMo NETWORK]',
     'name', '[ACCOUNT NAME]',
@@ -66,7 +66,7 @@ insert into public.services (
   ('22222222-2222-2222-2222-222222222009', '11111111-1111-1111-1111-111111111004', 'Group glam (up to 4)', 'group-glam', '[SAMPLE] Shared booking for friends. Deposit required.', 150, 900, true, true, 'amount', 200, 2);
 
 insert into public.staff (id, full_name, slug, title, bio, sort_order) values
-  ('33333333-3333-3333-3333-333333333001', 'Ama Boateng', 'ama-boateng', 'Founder & nail artist', '[SAMPLE] Founder of Mielle L''Amour. Nails, bridal and facials.', 1),
+  ('33333333-3333-3333-3333-333333333001', 'Ama Boateng', 'ama-boateng', 'Founder & nail artist', '[SAMPLE] Founder of Mïelle L’amour. Nails, bridal and facials.', 1),
   ('33333333-3333-3333-3333-333333333002', 'Efua Mensah', 'efua-mensah', 'Spa therapist', '[SAMPLE] Massage and facial specialist.', 2);
 
 -- Both staff can offer most services; spa therapist focuses on spa + groups
@@ -97,13 +97,13 @@ insert into public.page_content (key, title, body) values
   ('home', 'Home', jsonb_build_object(
     'hero_kicker', 'Accra · Nail, beauty & spa',
     'hero_title', 'Soft luxury, made for you.',
-    'hero_subtitle', '[PLACEHOLDER INTRO] Mielle L''Amour is a newly registered floral salon in Accra. The space is still being fitted out — this copy is sample text you can edit in Admin → Content.',
+    'hero_subtitle', '[PLACEHOLDER INTRO] Mïelle L’amour is a newly registered floral salon in Accra. The space is still being fitted out — this copy is sample text you can edit in Admin → Content.',
     'hero_cta', 'Book now',
     'intro_title', 'A pretty pause in your day',
     'intro_body', '[PLACEHOLDER] Come for nails, stay for the calm. Facets of gel, acrylics, facials, massage and bridal packages, all under one roof when we open.'
   )),
   ('about', 'About', jsonb_build_object(
     'story_title', 'Our story',
-    'story_body', '[PLACEHOLDER STORY] Mielle L''Amour was born from a love of beautiful nails, gentle spa rituals and the kind of care that feels personal. We are newly registered and currently fitting out our Accra home. This paragraph is sample copy — replace it in the admin panel.',
+    'story_body', '[PLACEHOLDER STORY] Mïelle L’amour was born from a love of beautiful nails, gentle spa rituals and the kind of care that feels personal. We are newly registered and currently fitting out our Accra home. This paragraph is sample copy — replace it in the admin panel.',
     'team_title', 'The team'
   ));

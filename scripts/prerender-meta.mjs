@@ -49,6 +49,12 @@ const pages = [
     description: "Private, elevated beauty rituals and gifting experiences at Mielle L'Amour.",
   },
   {
+    path: "events",
+    title: "Plan an Event | Mielle L'Amour",
+    description:
+      "Inquire about bridal showers, brunches, floral styling and bespoke floral arrangements with Mielle L'Amour in Accra.",
+  },
+  {
     path: "contact",
     title: "Contact | Mielle L'Amour",
     description: "Find Mielle L'Amour in Accra. Hours, map, WhatsApp and contact form.",
@@ -77,7 +83,7 @@ function inject(html, { title, description, canonical }) {
     );
 }
 
-const site = process.env.VITE_SITE_URL || "https://example.com";
+const site = process.env.VITE_SITE_URL || "https://mielle-lamour-accra.netlify.app";
 
 for (const page of pages) {
   const canonical = `${site.replace(/\/$/, "")}/${page.path}`;

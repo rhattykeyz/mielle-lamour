@@ -4,6 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  VITE_SITE_URL = "https://mielle-lamour-accra.netlify.app"
 
 # SPA fallback. Existing files (including prerendered route shells) win
 # unless a rule is forced, so /admin/login and other client routes return

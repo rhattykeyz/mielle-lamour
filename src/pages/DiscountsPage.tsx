@@ -60,13 +60,19 @@ export function DiscountsPage() {
       </section>
 
       <Reveal delay={60}>
-        <section className="mt-16 rounded-[1.75rem] bg-cream px-6 py-12 text-center sm:px-12">
-          <h2 className="font-serif text-3xl sm:text-4xl">{body.atmosphere_title}</h2>
-          <div className="gold-line mx-auto mt-4 max-w-[5rem]" aria-hidden />
-          <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-ink-muted">{body.atmosphere_body}</p>
-          <Link to="/contact" className="btn-gold mt-8 inline-block">
-            Book your pamper session
-          </Link>
+        <section className="discount-atmosphere mt-16 overflow-hidden rounded-[1.75rem] bg-cream">
+          <img
+            src="/brand/room-lounge.jpg"
+            alt="A chocolate velvet lounge with a crystal chandelier"
+          />
+          <div className="px-6 py-12 text-center sm:px-12">
+            <h2 className="font-serif text-3xl sm:text-4xl">{body.atmosphere_title}</h2>
+            <div className="gold-line mx-auto mt-4 max-w-[5rem]" aria-hidden />
+            <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-ink-muted">{body.atmosphere_body}</p>
+            <Link to="/contact" className="btn-gold mt-8 inline-block">
+              Book your pamper session
+            </Link>
+          </div>
         </section>
       </Reveal>
     </div>
